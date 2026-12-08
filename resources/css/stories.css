@@ -18,15 +18,7 @@
   --story-soft-green: #eef8e9;
   --story-shadow: #dce7e2;
   --story-radius: 24px;
-  --paper: var(--story-background);
-  --card: var(--story-surface);
-  --ink: var(--story-text);
-  --muted: var(--story-muted);
-  --btn: var(--blue-400);
-  --btn-fg: var(--story-surface);
-  --line: var(--story-border);
-  --sans: 'Nunito', Arial, sans-serif;
-  font-family: var(--sans);
+  font-family: 'Nunito', Arial, sans-serif;
   background: var(--story-background);
   color: var(--story-text);
   font-size: 16px;
@@ -175,11 +167,6 @@
   line-height: 1.13;
   font-weight: 900;
   letter-spacing: -1.3px;
-}
-.story-app .intro-description {
-  color: var(--story-muted);
-  max-width: 480px;
-  margin-top: 14px;
 }
 .story-app .intro-note {
   display: flex;
@@ -524,18 +511,6 @@
 .story-app .account-panel .auth__sub {
   color: var(--story-muted);
 }
-.story-app .account-panel .btn--primary {
-  background: var(--blue-400);
-  color: white;
-  border-radius: 13px;
-  box-shadow: 0 5px 0 var(--blue-600);
-  min-height: 46px;
-  font-weight: 900;
-}
-.story-app .account-panel .input {
-  border-radius: 12px;
-  min-height: 46px;
-}
 @media (max-width: 800px) {
   .story-app .site-header-inner {
     padding: 18px 24px;
@@ -600,9 +575,6 @@
   }
   .story-app .site-main {
     padding: 29px 20px 40px;
-  }
-  .story-app .intro-description {
-    font-size: 15px;
   }
   .story-app .featured-story {
     grid-template-columns: 1fr;

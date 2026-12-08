@@ -14,7 +14,9 @@
         @svg('lucide:user-round', { width: 16, height: 16 })
         
         
+        
  Por
+
 
         {{ story.author }}
       </span>
@@ -23,29 +25,36 @@
           @svg('lucide:film', { width: 16, height: 16 })
           
           
+          
  Parte 1
+
 
         </span>
         <span>
           @svg('lucide:split', { width: 16, height: 16 })
           {{ story.choicesCount }}
           
+          
            escolhas
+
 
         </span>
       @else
         <span>
           @svg('lucide:film', { width: 16, height: 16 })
-          
-          
- Vídeo enviado
-
+          {{
+            story.scenesCount
+              ? `História ramificada · ${story.scenesCount + 1} cenas`
+              : 'Vídeo enviado'
+          }}
         </span>
         @if(story.choicesCount)
           <span>
             @svg('lucide:split', { width: 16, height: 16 })
             {{ story.choicesCount }}
+            
              escolhas
+
 
           </span>
         @end

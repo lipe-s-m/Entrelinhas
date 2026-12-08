@@ -1,19 +1,10 @@
-@layouts.marketing()
-  <div class="home">
-    <article class="prose-card">
-      <div class="pc-top">
-        <span class="pc-status mono tag" style="color: #c0392b;">
-          <span class="dot"></span>
-          {{ error.code || 500 }}
-        </span>
-      </div>
-      <div class="pc-lead">
-        <span>Something broke.</span>
-        <em>The server hit an unexpected error.</em>
-      </div>
-      <p class="pc-para">
-        Try again in a moment. If the problem persists, check the server logs for the underlying exception.
-      </p>
-    </article>
-  </div>
+@layouts.site({ title: 'Algo deu errado' })
+  @!errorPage({
+    code: '500',
+    icon: 'lucide:cloud-lightning',
+    eyebrow: 'Erro no servidor',
+    title: 'Uma tempestade atravessou o nosso caminho.',
+    message:
+      'Algo deu errado do nosso lado. Tente de novo em instantes; se continuar, volte ao catálogo.',
+  })
 @end

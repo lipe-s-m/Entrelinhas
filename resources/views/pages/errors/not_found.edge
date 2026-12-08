@@ -1,16 +1,10 @@
-@layouts.marketing()
-  <div class="home">
-    <article class="prose-card">
-      <div class="pc-top">
-        <span class="pc-status mono tag" style="color: var(--subtle);">
-          <span class="dot"></span>
-          404
-        </span>
-      </div>
-      <div class="pc-lead"><span>Not found.</span> <em>That route hasn't been built yet.</em></div>
-      <p class="pc-para">
-        The page you tried to reach doesn't exist. Check the URL or head back home.
-      </p>
-    </article>
-  </div>
+@layouts.site({ title: 'Página não encontrada' })
+  @!errorPage({
+    code: '404',
+    icon: 'lucide:signpost',
+    eyebrow: 'Caminho desconhecido',
+    title: 'Essa história ainda não foi escrita.',
+    message:
+      'O endereço que você abriu não existe ou o vídeo foi removido. Mas temos outros caminhos esperando por você.',
+  })
 @end

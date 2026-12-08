@@ -6,7 +6,10 @@
 export const controllers = {
   Backoffice: () => import('#controllers/backoffice_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),
+  Profile: () => import('#controllers/profile_controller'),
   Session: () => import('#controllers/session_controller'),
   Stories: () => import('#controllers/stories_controller'),
+  Story: () => import('#controllers/story_controller'),
+  StoryWriter: () => import('#controllers/story_writer_controller'),
   Videos: () => import('#controllers/videos_controller'),
 }

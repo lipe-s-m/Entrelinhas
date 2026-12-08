@@ -1,0 +1,108 @@
+/* Perfil e remoção de vídeos: mesmos tokens do Playground. */
+.story-app .profile-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  margin-bottom: 40px;
+  padding: 32px;
+  background: var(--story-surface);
+  border: 2px solid var(--story-border);
+  border-radius: var(--story-radius);
+  box-shadow: 0 5px 0 var(--story-shadow);
+}
+.story-app .profile-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 28px;
+  background: var(--green-200);
+  color: var(--blue-600);
+  font-size: 32px;
+  font-weight: 900;
+  box-shadow: 0 5px 0 var(--green-400);
+}
+.story-app .profile-info {
+  min-width: 0;
+}
+.story-app .profile-info h1 {
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.story-app .profile-info .story-meta span {
+  overflow-wrap: anywhere;
+}
+.story-app .profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+}
+.story-app .profile-section-title {
+  font-size: 26px;
+  font-weight: 900;
+}
+.story-app .profile-videos-table {
+  min-width: 760px;
+}
+.story-app .profile-videos-table thead th:nth-child(1) {
+  width: 32%;
+}
+.story-app .profile-videos-table thead th:nth-child(2) {
+  width: 15%;
+}
+.story-app .profile-videos-table thead th:nth-child(3) {
+  width: 12%;
+}
+.story-app .profile-videos-table thead th:nth-child(4) {
+  width: 14%;
+}
+.story-app .profile-videos-table thead th:nth-child(5) {
+  width: 27%;
+}
+.story-app .bo-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+}
+.story-app .delete-video-form {
+  display: inline-flex;
+}
+.story-app .danger-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 2px solid #f1c6c6;
+  border-radius: 13px;
+  background: #fff5f5;
+  color: #a12c2c;
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+}
+.story-app .danger-button:hover {
+  background: #ffe8e8;
+  border-color: #d98585;
+}
+.story-app .danger-button-small {
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+@media (max-width: 560px) {
+  .story-app .profile-card {
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px;
+  }
+  .story-app .profile-info h1 {
+    font-size: 26px;
+  }
+}

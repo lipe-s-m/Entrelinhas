@@ -1,0 +1,90 @@
+@layouts.site({ title: 'Editar perfil', section: 'profile' })
+  <a class="back-link" href="/perfil">
+    @svg('lucide:arrow-left', { width: 17, height: 17 })
+    
+    Voltar ao perfil
+
+  </a>
+  <header class="upload-heading">
+    <p class="story-eyebrow">
+      @svg('lucide:user-round-pen', { width: 17, height: 17 })
+      
+      Sua conta
+
+    </p>
+    <h1>Editar perfil</h1>
+    <p>Atualize seu nome e e-mail. Para trocar a senha, preencha também a seção de senha.</p>
+  </header>
+  @form({
+    route: 'profile.update',
+    class: 'video-upload-form',
+    'data-profile-form': 'true',
+  })
+    <section class="upload-panel" aria-labelledby="account-heading">
+      <h2 id="account-heading">Dados da conta</h2>
+      <p class="upload-section-description">O e-mail é usado para entrar no Entrelinhas.</p>
+      @field.root({ name: 'fullName' })
+        @!field.label({ text: 'Nome completo' })
+        @!input.control({
+          value: user.fullName,
+          autocomplete: 'name',
+          minlength: 2,
+          maxlength: 100,
+        })
+        @!field.error()
+      @end
+      @field.root({ name: 'email' })
+        @!field.label({ text: 'E-mail' })
+        @!input.control({
+          type: 'email',
+          value: user.email,
+          autocomplete: 'email',
+          required: true,
+          maxlength: 254,
+        })
+        @!field.error()
+      @end
+    </section>
+
+    <section class="upload-panel" aria-labelledby="password-heading">
+      <h2 id="password-heading">Trocar senha</h2>
+      <p class="upload-section-description">Opcional. Deixe em branco para manter a senha atual.</p>
+      @field.root({ name: 'currentPassword' })
+        @!field.label({ text: 'Senha atual' })
+        @!input.control({
+          type: 'password',
+          autocomplete: 'current-password',
+          'data-password-field': 'true',
+        })
+        @!field.error()
+      @end
+      @field.root({ name: 'newPassword' })
+        @!field.label({ text: 'Nova senha' })
+        @!input.control({
+          type: 'password',
+          autocomplete: 'new-password',
+          minlength: 8,
+          maxlength: 32,
+          'data-password-field': 'true',
+        })
+        @!field.error()
+      @end
+      @field.root({ name: 'newPasswordConfirmation' })
+        @!field.label({ text: 'Confirmar nova senha' })
+        @!input.control({
+          type: 'password',
+          autocomplete: 'new-password',
+          'data-password-field': 'true',
+        })
+        @!field.error()
+      @end
+    </section>
+
+    <div class="upload-actions">
+      <a class="text-link" href="/perfil">Cancelar</a><button class="story-button" type="submit">
+        @svg('lucide:save', { width: 18, height: 18 })
+        <span>Salvar alterações</span>
+      </button>
+    </div>
+  @end
+@end

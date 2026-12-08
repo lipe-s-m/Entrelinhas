@@ -1,0 +1,43 @@
+{{-- Cartão de uma cena no editor da história. Recebe scene, opening e titles. --}}
+<article class="story-scene" aria-labelledby="scene-{{ scene.id }}">
+  <header>
+    <span class="bo-badge">
+      {{ scene.id === opening.id ? 'Cena inicial' : `Cena #${scene.id}` }}
+    </span>
+    <h3 id="scene-{{ scene.id }}">{{ scene.title }}</h3>
+  </header>
+  @if(scene.choices.length)
+    <ul class="story-scene-choices">
+      @each(choice in scene.choices)
+        <li>
+          <strong>{{ choice.label }}</strong>
+          @if(choice.leadsToScene)
+            <span>→ {{ titles[choice.targetVideoId] }}</span>
+          @else
+            <span>→ final em texto</span>
+          @end
+        </li>
+      @end
+    </ul>
+  @else
+    <p class="story-scene-end">
+      @svg('lucide:flag', { width: 16, height: 16 })
+      
+      Final: esta cena não tem escolhas.
+
+    </p>
+  @end
+
+  <div class="bo-row-actions story-scene-actions">
+    <a class="bo-watch-link" href="/videos/assistir/{{ scene.id }}">Assistir</a>
+    <a class="bo-watch-link" href="/meus-videos/{{ opening.id }}/cenas/{{ scene.id }}/editar">
+      Editar cena
+    </a>
+    <a class="bo-watch-link" href="/meus-videos/{{ opening.id }}/cenas/{{ scene.id }}/escolhas">
+      Editar escolhas
+    </a>
+    @if(scene.id !== opening.id)
+      @!deleteVideoButton({ video: scene, origin: 'historia', compact: true })
+    @end
+  </div>
+</article>

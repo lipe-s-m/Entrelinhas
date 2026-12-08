@@ -1,37 +1,22 @@
 /*
-|--------------------------------------------------------------------------
-| HTTP kernel file
-|--------------------------------------------------------------------------
-|
-| The HTTP kernel file is used to register the middleware with the server
-| or the router.
-|
+| Middlewares da aplicação: os globais e os nomeados (auth, guest e admin)
+| que as rotas usam em start/routes.ts.
 */
 
 import router from '@adonisjs/core/services/router'
 import server from '@adonisjs/core/services/server'
 
-/**
- * The error handler is used to convert an exception
- * to an HTTP response.
- */
+/** Converte exceções em respostas, incluindo as páginas de erro do site. */
 server.errorHandler(() => import('#exceptions/handler'))
 
-/**
- * The server middleware stack runs middleware on all the HTTP
- * requests, even if there is no route registered for
- * the request URL.
- */
+/** Rodam em toda requisição, mesmo sem rota: arquivos estáticos e Vite. */
 server.use([
   () => import('#middleware/container_bindings_middleware'),
   () => import('@adonisjs/static/static_middleware'),
   () => import('@adonisjs/vite/vite_middleware'),
 ])
 
-/**
- * The router middleware stack runs middleware on all the HTTP
- * requests with a registered route.
- */
+/** Rodam nas requisições com rota: corpo, sessão, proteção CSRF e autenticação. */
 router.use([
   () => import('@adonisjs/core/bodyparser_middleware'),
   () => import('@adonisjs/session/session_middleware'),
@@ -40,10 +25,7 @@ router.use([
   () => import('#middleware/silent_auth_middleware'),
 ])
 
-/**
- * Named middleware collection must be explicitly assigned to
- * the routes or the routes group.
- */
+/** Aplicados rota a rota em start/routes.ts. */
 export const middleware = router.named({
   guest: () => import('#middleware/guest_middleware'),
   auth: () => import('#middleware/auth_middleware'),

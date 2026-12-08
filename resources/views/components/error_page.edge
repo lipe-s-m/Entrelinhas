@@ -1,0 +1,24 @@
+{{--
+  Moldura das páginas de erro (403, 404 e 500). Recebe o código, um ícone, o título
+  e a mensagem; os botões levam de volta ao catálogo e ao início.
+--}}
+<section class="error-page" aria-labelledby="error-title">
+  <div class="error-page-code" aria-hidden="true">
+    {{ $props.get('code') }}
+    <span class="error-page-icon">
+      @svg($props.get('icon'), { width: 34, height: 34 })
+    </span>
+  </div>
+  <p class="story-eyebrow">{{ $props.get('eyebrow') }}</p>
+  <h1 id="error-title">{{ $props.get('title') }}</h1>
+  <p class="error-page-message">{{ $props.get('message') }}</p>
+  <div class="error-page-actions">
+    <a class="story-button" href="/videos">
+      @svg('lucide:compass', { width: 18, height: 18 })
+      
+      Explorar histórias
+
+    </a>
+    <a class="text-link" href="/">Voltar ao início</a>
+  </div>
+</section>

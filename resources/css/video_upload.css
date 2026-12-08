@@ -216,10 +216,6 @@
   cursor: wait;
   transform: none;
 }
-.story-app .dashboard-upload-link {
-  display: inline-block;
-  margin: 20px 0 0 14px;
-}
 .story-app .upload-receipt {
   display: grid;
   grid-template-columns: minmax(220px, 300px) 1fr;

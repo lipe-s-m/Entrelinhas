@@ -2,10 +2,25 @@
   <a class="back-link" href="/videos">
     @svg('lucide:arrow-left', { width: 17, height: 17 })
     
-    
- Voltar ao catálogo
+    Voltar ao catálogo
 
   </a>
+  @if(video.root)
+    <nav class="story-trail" aria-label="Caminho na história">
+      <span>
+        @svg('lucide:git-fork', { width: 16, height: 16 })
+        
+        História:
+        <a href="/videos/assistir/{{ video.root.id }}">{{ video.root.title }}</a>
+      </span>
+      @if(arrivedBy)
+        <span class="story-trail-choice">Você escolheu: {{ arrivedBy.label }}</span>
+      @end
+
+      <a class="text-link" href="/videos/assistir/{{ video.root.id }}">Recomeçar a história</a>
+    </nav>
+  @end
+
   <article class="upload-receipt public-video-detail" aria-labelledby="video-title">
     <div class="uploaded-player">
       <video
@@ -14,6 +29,7 @@
         preload="metadata"
         src="/videos/assistir/{{ video.id }}/arquivo"
         aria-label="Assistir: {{ video.title }}"
+        data-story-player
       >
         Seu navegador não suporta este player.
         <a href="/videos/assistir/{{ video.id }}/arquivo">Abrir o MP4</a>.
@@ -26,9 +42,7 @@
         <span>
           @svg('lucide:user-round', { width: 16, height: 16 })
           
-          
- Por
-
+          Por
           {{ video.author?.fullName || 'Autor da comunidade' }}
         </span>
         <span>
@@ -40,36 +54,56 @@
           }}
         </span>
       </div>
-      <section class="video-about" aria-labelledby="synopsis-title">
-        <h2 id="synopsis-title">Sobre esta história</h2>
-        <p class="uploaded-synopsis">{{ video.synopsis }}</p>
-      </section>
+      @if(video.synopsis)
+        <section class="video-about" aria-labelledby="synopsis-title">
+          <h2 id="synopsis-title">{{ video.root ? 'Sobre esta cena' : 'Sobre esta história' }}</h2>
+          <p class="uploaded-synopsis">{{ video.synopsis }}</p>
+        </section>
+      @end
       @if(video.choices.length)
-        <section class="decision-section" aria-labelledby="decision-title">
+        {{--
+          Sem JavaScript as escolhas ficam sempre visíveis. Com JavaScript, story_player.js
+          as revela quando o vídeo termina, com um botão para pular a espera.
+        --}}
+        <section class="decision-section" aria-labelledby="decision-title" data-story-choices>
           <h2 id="decision-title">Qual caminho você escolhe?</h2>
           <p class="upload-section-description">
             Depois de assistir, escolha uma opção para descobrir o que acontece.
           </p>
-          <form
-            class="decision-options"
-            action="/videos/assistir/{{ video.id }}#resultado-escolha"
-            method="GET"
-          >
+          <div class="decision-options">
             @each(choice in video.choices)
-              <button
-                class="decision-button {{ chosenPath?.id === choice.id ? 'is-chosen' : '' }}"
-                type="submit"
-                name="caminho"
-                value="{{ choice.id }}"
-                aria-pressed="{{ chosenPath?.id === choice.id ? 'true' : 'false' }}"
-              >
-                <span class="decision-icon">
-                  @svg('lucide:arrow-up-right', { width: 19, height: 19 })
-                </span>
-                {{ choice.label }}
-              </button>
+              @if(choice.leadsToScene)
+                <a
+                  class="decision-button"
+                  href="/videos/assistir/{{ choice.targetVideoId }}?escolha={{ choice.id }}"
+                >
+                  <span class="decision-icon">
+                    @svg('lucide:play', { width: 19, height: 19 })
+                  </span>
+                  {{ choice.label }}
+                </a>
+              @else
+                <form action="/videos/assistir/{{ video.id }}#resultado-escolha" method="GET">
+                  @if(arrivedBy)
+                    <input type="hidden" name="escolha" value="{{ arrivedBy.id }}" />
+                  @end
+
+                  <button
+                    class="decision-button {{ chosenPath?.id === choice.id ? 'is-chosen' : '' }}"
+                    type="submit"
+                    name="caminho"
+                    value="{{ choice.position }}"
+                    aria-pressed="{{ chosenPath?.id === choice.id ? 'true' : 'false' }}"
+                  >
+                    <span class="decision-icon">
+                      @svg('lucide:arrow-up-right', { width: 19, height: 19 })
+                    </span>
+                    {{ choice.label }}
+                  </button>
+                </form>
+              @end
             @end
-          </form>
+          </div>
         </section>
         @if(chosenPath)
           <section
@@ -79,15 +113,39 @@
           >
             <span class="story-eyebrow">Você escolheu: {{ chosenPath.label }}</span>
             <h2 id="path-title">Seu caminho continua…</h2>
-            <p>{{ chosenPath.consequence }}</p>
+            <p>{{ chosenPath.result }}</p>
             <a class="text-link" href="/videos/assistir/{{ video.id }}#decision-title">
               Experimentar outro caminho
             </a>
           </section>
         @end
+      @elseif(video.root)
+        <section class="path-result story-ending" aria-labelledby="ending-title">
+          <span class="story-eyebrow">Fim da história</span>
+          <h2 id="ending-title">Você chegou a um final.</h2>
+          <p>Outros caminhos levam a finais diferentes, ou ao mesmo lugar por outra rota.</p>
+          <a class="story-button" href="/videos/assistir/{{ video.root.id }}">
+            Recomeçar a história
+          </a>
+        </section>
       @end
 
-      <a class="text-link" href="/videos">Descobrir outras histórias</a>
+      <div class="upload-receipt-actions">
+        <a class="text-link" href="/videos">Descobrir outras histórias</a>
+        @if(auth?.user?.id === video.userId)
+          <a class="text-link" href="/meus-videos/{{ video.storyId }}/historia">Montar história</a>
+        @end
+        @if(video.canBeRemovedBy(auth?.user))
+          @!deleteVideoButton({
+            video,
+            message:
+              video.isOpening &&
+              video.choices.some((choice) => choice.leadsToScene)
+                ? `Remover a história "${video.title}" e todas as cenas dela? Essa ação não pode ser desfeita.`
+                : undefined,
+          })
+        @end
+      </div>
     </div>
   </article>
 @end

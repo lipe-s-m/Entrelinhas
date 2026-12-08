@@ -39,6 +39,9 @@ texto, preservando as quebras de linha.
 
 ## Limites desta etapa
 
+> Atualização: a [etapa 6](ETAPA-6-HISTORIA-RAMIFICADA.md) ligou as escolhas a outras
+> cenas em vídeo. As escolhas em texto continuam funcionando como "Final em texto".
+
 - Os caminhos terminam em textos; ainda não há ligação entre vídeos ou partes.
 - Os botões ficam disponíveis na página, sem exigir que o player termine.
 - O formulário GET recarrega a página; o player pode voltar ao início.

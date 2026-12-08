@@ -2,27 +2,19 @@ import User from '#models/user'
 import { signupValidator } from '#validators/user'
 import type { HttpContext } from '@adonisjs/core/http'
 
-/**
- * NewAccountController handles user registration.
- * It provides methods for displaying the signup page and creating
- * new user accounts.
- */
+/** Cadastro de novas contas. */
 export default class NewAccountController {
-  /**
-   * Display the signup page
-   */
+  /** GET /signup: formulário de cadastro. */
   async create({ view }: HttpContext) {
     return view.render('pages/auth/signup')
   }
 
-  /**
-   * Create a new user account and authenticate the user
-   */
+  /** POST /signup: cria a conta (a senha vira hash no model) e já entra com ela. */
   async store({ request, response, auth }: HttpContext) {
     const { fullName, email, password } = await request.validateUsing(signupValidator)
     const user = await User.create({ fullName, email, password })
 
     await auth.use('web').login(user)
-    response.redirect().toRoute('dashboard')
+    response.redirect().toRoute('profile.show')
   }
 }

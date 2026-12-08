@@ -4,7 +4,9 @@
     
     
     
+    
  Voltar ao catálogo
+
 
 
   </a>
@@ -14,7 +16,9 @@
       
       
       
+      
  Sua história em vídeo
+
 
 
     </p>
@@ -23,6 +27,45 @@
       Escolha um MP4 e conte um pouco sobre a sua história. Depois do envio, ele ficará disponível no catálogo.
     </p>
   </header>
+  @if(aiEnabled)
+    {{-- Formulário separado: a IA devolve o rascunho preenchendo o formulário abaixo. --}}
+    @form({
+      route: 'ai.story',
+      class: 'upload-panel ai-panel',
+      'x-data': '{ generating: false }',
+      'x-on:submit': 'generating = true',
+    })
+      <h2>
+        @svg('lucide:sparkles', { width: 20, height: 20 })
+        
+        Começar com IA
+
+      </h2>
+      <p class="upload-section-description">
+        Descreva a ideia em uma frase. A IA sugere título, gênero, sinopse e duas escolhas; você revisa tudo antes de enviar.
+      </p>
+      @field.root({ name: 'idea' })
+        @!field.label({ text: 'Ideia da história' })
+        @!input.control({
+          placeholder:
+            'Ex.: um estudante perde o ônibus no dia da prova e encontra um atalho estranho',
+          required: true,
+          minlength: 10,
+          maxlength: 300,
+        })
+        @!field.error()
+      @end
+
+      <div class="ai-actions">
+        <button class="story-button story-button-small" type="submit" x-bind:disabled="generating">
+          @svg('lucide:sparkles', { width: 17, height: 17 })
+          <span x-text="generating ? 'Gerando… (alguns segundos)' : 'Gerar com IA'">
+            Gerar com IA
+          </span>
+        </button>
+      </div>
+    @end
+  @end
   @form({
     route: 'videos.store',
     method: 'POST',

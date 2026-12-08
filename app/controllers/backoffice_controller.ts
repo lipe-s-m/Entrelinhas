@@ -1,13 +1,7 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import User from '#models/user'
 import Video from '#models/video'
-
-const perPage = 10
-
-function pageNumber(value: unknown) {
-  const page = typeof value === 'string' ? Number(value) : NaN
-  return Number.isSafeInteger(page) && page > 0 && page <= 1000000 ? page : 1
-}
+import { pageNumber, perPage } from '#services/pagination'
 
 export default class BackofficeController {
   async users({ request, response, view }: HttpContext) {
@@ -26,7 +20,8 @@ export default class BackofficeController {
 
   async videos({ request, response, view }: HttpContext) {
     const videos = await Video.query()
-      .select(['id', 'userId', 'title', 'genre', 'fileSize', 'createdAt'])
+      .select(['id', 'userId', 'rootVideoId', 'title', 'genre', 'fileSize', 'createdAt'])
+      .withCount('scenes')
       .preload('author', (query) => query.select(['id', 'fullName']))
       .orderBy('createdAt', 'desc')
       .orderBy('id', 'desc')

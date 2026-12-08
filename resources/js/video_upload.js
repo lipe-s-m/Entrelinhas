@@ -7,6 +7,11 @@ if (uploadForm) {
   const previewContainer = uploadForm.querySelector('[data-upload-preview]')
   const preview = uploadForm.querySelector('[data-video-preview]')
   const submitButton = uploadForm.querySelector('[data-upload-submit]')
+  const submitLabel = submitButton.querySelector('span')
+  // O mesmo script serve ao envio, à nova cena e à edição de cena: os textos vêm da página.
+  const idleLabel = submitLabel.textContent
+  const busyLabel = submitButton.dataset.busyLabel || 'Enviando vídeo…'
+  const emptyStatus = status.textContent.trim()
   let previewUrl
 
   const choiceFields = [...uploadForm.querySelectorAll('[data-choice-text]')]
@@ -30,7 +35,7 @@ if (uploadForm) {
     fileInput.setCustomValidity('')
     const file = fileInput.files[0]
     if (!file) {
-      status.textContent = 'Nenhum vídeo selecionado.'
+      status.textContent = emptyStatus
       return
     }
     if (!file.name.toLowerCase().endsWith('.mp4') || file.size > 80 * 1024 * 1024) {
@@ -54,11 +59,11 @@ if (uploadForm) {
       return
     }
     submitButton.disabled = true
-    submitButton.querySelector('span').textContent = 'Enviando vídeo…'
+    submitLabel.textContent = busyLabel
   })
   window.addEventListener('pageshow', () => {
     submitButton.disabled = false
-    submitButton.querySelector('span').textContent = 'Enviar vídeo'
+    submitLabel.textContent = idleLabel
   })
   window.addEventListener('pagehide', () => {
     if (previewUrl) URL.revokeObjectURL(previewUrl)

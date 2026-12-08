@@ -4,39 +4,11 @@ import path from 'node:path'
 import { test } from '@japa/runner'
 import app from '@adonisjs/core/services/app'
 import env from '#start/env'
+import { createBrowserSession, csrfToken } from '#tests/helpers/browser'
 import testUtils from '@adonisjs/core/services/test_utils'
 import User from '#models/user'
 import Video from '#models/video'
 import { videoStorageDirectory } from '#services/video_storage'
-
-// Exercita o HTTP real (cookies, CSRF, multipart, banco e arquivo), sem dependências extras.
-function createBrowserSession() {
-  const cookies = new Map<string, string>()
-  return async (url: string, options: RequestInit = {}) => {
-    const headers = new Headers(options.headers)
-    headers.set('Accept', 'text/html')
-    if (cookies.size)
-      headers.set('Cookie', [...cookies].map(([key, value]) => `${key}=${value}`).join('; '))
-    const response = await fetch(`http://localhost:${env.get('PORT')}${url}`, {
-      ...options,
-      headers,
-      redirect: 'manual',
-    })
-    for (const cookie of response.headers.getSetCookie()) {
-      const pair = cookie.split(';', 1)[0]
-      const separator = pair.indexOf('=')
-      cookies.set(pair.slice(0, separator), pair.slice(separator + 1))
-    }
-    return response
-  }
-}
-
-function csrfToken(html: string) {
-  const input = html.match(/<input[^>]*name=['"]_csrf['"][^>]*>/)?.[0]
-  const value = input?.match(/value=['"]([^'"]+)['"]/)?.[1]
-  if (!value) throw new Error('Campo CSRF não encontrado no formulário')
-  return value
-}
 
 async function login() {
   const user = await User.create({
@@ -220,10 +192,13 @@ test.group('Envio de vídeos', (group) => {
     })
     assert.equal(response.status, 302)
     await response.arrayBuffer()
-    const video = await Video.firstOrFail()
-    assert.equal(video.choiceOneLabel, choices.choiceOneLabel.trim())
-    assert.equal(video.choiceTwoResult, choices.choiceTwoResult)
+    const video = await Video.query()
+      .preload('choices', (q) => q.orderBy('position'))
+      .firstOrFail()
     assert.lengthOf(video.choices, 2)
+    assert.equal(video.choices[0].label, choices.choiceOneLabel.trim())
+    assert.equal(video.choices[1].result, choices.choiceTwoResult)
+    assert.isNull(video.choices[0].targetVideoId)
     const url = `/videos/assistir/${video.id}`
     const visitor = createBrowserSession()
     const initial = await visitor(url)
@@ -308,9 +283,7 @@ test.group('Envio de vídeos', (group) => {
     })
     assert.equal(response.status, 302)
     await response.arrayBuffer()
-    const video = await Video.firstOrFail()
-    assert.isNull(video.choiceOneLabel)
-    assert.isNull(video.choiceTwoResult)
+    const video = await Video.query().preload('choices').firstOrFail()
     assert.lengthOf(video.choices, 0)
     const html = await (
       await createBrowserSession()(`/videos/assistir/${video.id}?caminho=1`)

@@ -1,0 +1,173 @@
+/* História ramificada: trilha no player, final e editor de cenas. */
+.story-app .story-trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin: -12px 0 24px;
+  padding: 14px 18px;
+  border: 2px solid var(--story-border);
+  border-radius: 16px;
+  background: var(--story-surface);
+  font-size: 14px;
+  font-weight: 700;
+}
+.story-app .story-trail span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.story-app .story-trail a:not(.text-link) {
+  color: var(--blue-400);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.story-app .story-trail-choice {
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: var(--green-100);
+}
+.story-app .decision-options form {
+  display: contents;
+}
+.story-app a.decision-button {
+  text-decoration: none;
+}
+.story-app [data-story-choices][hidden] {
+  display: none;
+}
+.story-app .story-skip {
+  margin-top: 26px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+}
+.story-app .story-ending {
+  margin-top: 26px;
+}
+.story-app .story-ending .story-button {
+  margin-top: 16px;
+}
+.story-app .story-map {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+}
+.story-app .story-part {
+  min-width: 0;
+}
+.story-app .story-part-title {
+  margin-bottom: 14px;
+  font-size: 15px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--blue-400);
+}
+.story-app .story-part-empty {
+  padding: 18px;
+  border: 2px dashed var(--story-border);
+  border-radius: 18px;
+  color: var(--story-muted);
+  font-size: 14px;
+}
+.story-app .story-loose {
+  margin-bottom: 28px;
+}
+.story-app .story-loose .story-scene {
+  max-width: 420px;
+}
+.story-app .story-scene {
+  margin-bottom: 14px;
+  padding: 18px;
+  border: 2px solid var(--story-border);
+  border-radius: 18px;
+  background: var(--story-surface);
+  box-shadow: 0 4px 0 var(--story-shadow);
+}
+.story-app .story-scene h3 {
+  margin-top: 8px;
+  font-size: 18px;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+.story-app .story-scene-choices {
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+.story-app .story-scene-choices li {
+  display: grid;
+  gap: 2px;
+  padding: 8px 0;
+  border-top: 1px solid var(--story-border);
+}
+.story-app .story-scene-choices span {
+  color: var(--story-muted);
+  overflow-wrap: anywhere;
+}
+.story-app .story-scene-end {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 12px 0;
+  color: #316342;
+  font-size: 14px;
+  font-weight: 800;
+}
+.story-app .story-scene-actions {
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.story-app .story-new-scene {
+  max-width: 640px;
+}
+.story-app .story-new-scene .upload-actions {
+  justify-content: flex-start;
+}
+@media (max-width: 800px) {
+  .story-app .story-map {
+    grid-template-columns: 1fr;
+  }
+}
+/* Sugestões por IA */
+.story-app .ai-panel {
+  margin-bottom: 24px;
+  border-color: var(--green-300);
+  background: linear-gradient(180deg, var(--story-soft-green), var(--story-surface) 60%);
+}
+.story-app .ai-panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.story-app .ai-actions {
+  margin-top: 16px;
+}
+.story-app .ai-actions button:disabled,
+.story-app .ai-suggest:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+.story-app .ai-inline {
+  margin-bottom: 18px;
+}
+.story-app .ai-suggest {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+}
+/* Editar cena: o vídeo atual fica pequeno, acima do campo para trocar. */
+.story-app .scene-current-video {
+  max-width: 240px;
+  margin-bottom: 18px;
+}

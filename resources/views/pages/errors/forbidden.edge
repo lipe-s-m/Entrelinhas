@@ -1,0 +1,9 @@
+@layouts.site({ title: title })
+  @!errorPage({
+    code: '403',
+    icon: 'lucide:lock-keyhole',
+    eyebrow: 'Acesso negado',
+    title,
+    message,
+  })
+@end

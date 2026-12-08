@@ -61,11 +61,11 @@ Hoje existem dois tipos de conteúdo no catálogo:
 | Vídeos enviados                     | Banco SQLite e pasta de arquivos | Têm MP4, autor, título, gênero, sinopse e, opcionalmente, duas escolhas |
 | História “A porta entre as árvores” | `app/services/story_catalog.ts`  | Demonstração com capa e escolhas textuais; não possui um MP4 próprio    |
 
-Também existem cadastro, login, logout, uma tela de conta e o BO, que é a área administrativa com listagens de usuários e vídeos.
+Também existem cadastro, login, logout, **Meu perfil** com edição e o BO, que é a área administrativa com listagens de usuários e vídeos.
 
-Os caminhos dos vídeos enviados ainda terminam em textos. Não há ligação entre vídeos, árvore de três partes, progresso persistente, edição ou remoção de vídeos. A tela “Minha conta” ainda não é um perfil completo com edição.
+Cada vídeo é uma cena, e as escolhas levam a outras cenas ou terminam em texto, com até três partes e caminhos que se reencontram ([etapa 6](ETAPA-6-HISTORIA-RAMIFICADA.md)). O autor e o administrador podem remover vídeos. O progresso de quem assiste não fica salvo na conta.
 
-Geração por IA, templates de animação e Three.js são ideias para evolução. O código atual recebe um MP4 pronto; ele não gera vídeos nem está integrado ao ChatGPT, Supabase, Railway, Vercel ou YouTube.
+A IA (DeepSeek) sugere textos da história, mas não gera vídeos ([etapa 7](ETAPA-7-IA-TEXTO.md)). O código recebe um MP4 pronto; templates de animação e Three.js continuam como ideias para evolução.
 
 ### As ferramentas e suas responsabilidades
 
@@ -254,7 +254,10 @@ O Adonis fornece um contexto para aquela requisição. A desestruturação pega 
 | `GET /meus-videos/:id/arquivo`     | `VideosController.file`                 | Autor do envio                  |
 | `GET /signup` e `POST /signup`     | `NewAccountController`                  | Visitante sem login             |
 | `GET /login` e `POST /login`       | `SessionController`                     | Visitante sem login             |
-| `GET /dashboard`                   | Renderização direta da view             | Conta autenticada               |
+| `GET /perfil`, `GET /perfil/editar`, `PUT /perfil` | `ProfileController`      | Conta autenticada               |
+| `DELETE /videos/:id`               | `VideosController.destroy`              | Autor ou administrador          |
+| `GET /meus-videos/:id/historia` e rotas de cenas | `StoryController`          | Autor da história               |
+| `POST /videos/rascunho-ia` e `.../escolhas/ia` | `StoryWriterController`      | Conta autenticada               |
 | `POST /logout`                     | `SessionController.destroy`             | Conta autenticada               |
 | `GET /bo`                          | Redirecionamento para a lista de vídeos | Administrador                   |
 | `GET /bo/usuarios`                 | `BackofficeController.users`            | Administrador                   |
@@ -374,7 +377,7 @@ Use `{{ ... }}` para textos enviados por usuários. Você verá `{{{ ... }}}` no
 
 ### Cadastro e login
 
-O cadastro começa em `NewAccountController.create`, que mostra o formulário. O POST chama `store`, valida os campos com [validators/user.ts](../app/validators/user.ts), cria o `User`, autentica a conta e redireciona para `/dashboard`.
+O cadastro começa em `NewAccountController.create`, que mostra o formulário. O POST chama `store`, valida os campos com [validators/user.ts](../app/validators/user.ts), cria o `User`, autentica a conta e redireciona para `/perfil`.
 
 O model [User](../app/models/user.ts) usa `withAuthFinder(hash)`. Essa integração cuida do hash da senha ao salvá-la e permite verificar credenciais. O algoritmo configurado neste projeto está em [config/hash.ts](../config/hash.ts): scrypt. A senha não é guardada como texto puro.
 

@@ -24,4 +24,9 @@ export default await Env.create(new URL('../', import.meta.url), {
 
   // Session
   SESSION_DRIVER: Env.schema.enum(['cookie', 'memory', 'database'] as const),
+
+  // IA (DeepSeek) para sugerir textos. Sem chave, os botões de IA não aparecem.
+  DEEPSEEK_API_KEY: Env.schema.secret.optional(),
+  DEEPSEEK_BASE_URL: Env.schema.string.optional({ format: 'url', tld: false }),
+  DEEPSEEK_MODEL: Env.schema.string.optional(),
 })

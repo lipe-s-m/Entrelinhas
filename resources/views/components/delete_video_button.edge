@@ -1,0 +1,34 @@
+{{--
+  Botão de remoção reutilizado no perfil, na página do vídeo e no BO.
+  O formulário usa DELETE (via _method) e o app.js pede confirmação antes do envio.
+  toAttrs() não escapa valores, por isso a mensagem passa por html.escape.
+  A mensagem padrão muda para cenas; quem remove uma história inteira passa `message`.
+--}}
+@let(video = $props.get('video'))
+@let(origin = $props.get('origin'))
+@let(message =
+  $props.get('message') ??
+  (video.rootVideoId
+    ? `Remover a cena "${video.title}"? As escolhas que levam a ela também serão removidas.`
+    : `Remover o vídeo "${video.title}"? Essa ação não pode ser desfeita.`))
+@form({
+  route: 'videos.destroy',
+  routeParams: { id: video.id },
+  class: 'delete-video-form',
+  'data-confirm': html.escape(message),
+})
+  @if(origin)
+    <input type="hidden" name="origem" value="{{ origin }}" />
+  @end
+
+  <button
+    class="danger-button {{ $props.get('compact') ? 'danger-button-small' : '' }}"
+    type="submit"
+    aria-label="Remover {{ video.title }}"
+  >
+    @svg('lucide:trash', { width: 16, height: 16 })
+    
+    Remover
+
+  </button>
+@end

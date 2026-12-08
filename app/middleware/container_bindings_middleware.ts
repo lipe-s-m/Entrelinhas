@@ -3,11 +3,8 @@ import { HttpContext } from '@adonisjs/core/http'
 import { type NextFn } from '@adonisjs/core/types/http'
 
 /**
- * The container bindings middleware binds classes to their request
- * specific value using the container resolver.
- *
- * - We bind "HttpContext" class to the "ctx" object
- * - And bind "Logger" class to the "ctx.logger" object
+ * Liga as classes HttpContext e Logger aos objetos da requisição atual,
+ * para que possam ser injetadas pelo container do Adonis.
  */
 export default class ContainerBindingsMiddleware {
   handle(ctx: HttpContext, next: NextFn) {

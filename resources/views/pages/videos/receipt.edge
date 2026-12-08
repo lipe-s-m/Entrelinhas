@@ -6,7 +6,9 @@
       
       
       
+      
  Envio concluído
+
 
 
 
@@ -54,13 +56,24 @@
         </p>
       @end
 
+      <p class="upload-help">
+        Quer que as escolhas levem a novos vídeos? Em
+        <strong>Montar história</strong>
+        você adiciona cenas e liga cada escolha à próxima parte.
+      </p>
+
       <div class="upload-receipt-actions">
         <a class="story-button" href="/videos/assistir/{{ video.id }}">Ver página do vídeo</a><a
           class="text-link"
-          href="/videos/enviar"
+          href="/meus-videos/{{ video.id }}/historia"
         >
-          Enviar outro vídeo
-        </a><a class="text-link" href="/videos">Voltar ao catálogo</a>
+          Montar história
+        </a><a class="text-link" href="/videos/enviar">Enviar outro vídeo</a><a
+          class="text-link"
+          href="/videos"
+        >
+          Voltar ao catálogo
+        </a>
       </div>
     </div>
   </section>

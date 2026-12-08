@@ -26,17 +26,30 @@ export class UserSchema extends BaseModel {
   declare updatedAt: DateTime | null
 }
 
+export class VideoChoiceSchema extends BaseModel {
+  static $columns = ['createdAt', 'id', 'label', 'position', 'result', 'targetVideoId', 'updatedAt', 'videoId'] as const
+  $columns = VideoChoiceSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare label: string
+  @column()
+  declare position: number
+  @column()
+  declare result: string | null
+  @column()
+  declare targetVideoId: number | null
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare videoId: number
+}
+
 export class VideoSchema extends BaseModel {
-  static $columns = ['choiceOneLabel', 'choiceOneResult', 'choiceTwoLabel', 'choiceTwoResult', 'createdAt', 'fileName', 'fileSize', 'genre', 'id', 'originalName', 'synopsis', 'title', 'updatedAt', 'userId'] as const
+  static $columns = ['createdAt', 'fileName', 'fileSize', 'genre', 'id', 'originalName', 'rootVideoId', 'synopsis', 'title', 'updatedAt', 'userId'] as const
   $columns = VideoSchema.$columns
-  @column()
-  declare choiceOneLabel: string | null
-  @column()
-  declare choiceOneResult: string | null
-  @column()
-  declare choiceTwoLabel: string | null
-  @column()
-  declare choiceTwoResult: string | null
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
   @column()
@@ -49,6 +62,8 @@ export class VideoSchema extends BaseModel {
   declare id: number
   @column()
   declare originalName: string
+  @column()
+  declare rootVideoId: number | null
   @column()
   declare synopsis: string
   @column()

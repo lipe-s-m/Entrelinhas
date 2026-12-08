@@ -1,5 +1,5 @@
 CONTEXTO COMPLETO DO PROJETO ENTRELINHAS
-Atualizado em 07/12/2026
+Atualizado em 08/12/2026
 
 Este arquivo registra a ideia, as decisões, a especificação acadêmica, a implementação existente e os próximos passos do projeto. Ele serve como memória para continuar o desenvolvimento e como material de consulta para entender a aplicação e o AdonisJS.
 
@@ -51,18 +51,20 @@ O usuário informou que a primeira entrega tem prazo em 11/11 (ano não registra
 ======================================================================
 
 - Público-alvo: jovens.
-- Idioma inicial: português.
-- Vídeos: curtos, com duração máxima pretendida de 20 a 30 segundos.
-- Formato visual pretendido: vertical.
-- Narração: uma voz fixa no começo, para manter o escopo simples.
-- História interativa: decisões individuais de cada pessoa que assiste.
-- Estrutura planejada: até três partes/camadas; ramificações podem se reencontrar.
-- Conteúdo inicial: pode haver um único vídeo e duas opções textuais.
-- Origem do vídeo: vídeo enviado pela pessoa usuária é o fluxo implementado; geração por IA é uma ideia futura.
-- Modelos/templates de cenários e personagens, animações em Three.js e geração completa de vídeo por IA foram discutidos como possibilidades futuras, não como recursos já construídos.
-- A intenção inicial era gerar com uma assinatura ChatGPT Plus, sem integrar uma API. A aplicação atual não automatiza a geração com ChatGPT nem controla uma assinatura. O uso manual do ChatGPT para preparar conteúdo pode ser parte do processo da pessoa criadora, mas não é uma funcionalidade do sistema.
-
-Cada pessoa consumidora deve percorrer seu próprio caminho. No estado atual, as escolhas são exibidas como conteúdo do vídeo e o caminho pode ser selecionado por parâmetro da URL; ainda não existe salvamento de progresso por conta, grafo de capítulos ligado entre si ou reconvergência implementada.
+- Idioma: português.
+- Vídeos: curtos, com duração pretendida de 20 a 30 segundos, formato vertical.
+- História interativa: cada vídeo é uma CENA. A cena inicial representa a história
+  no catálogo; as demais pertencem a ela.
+- Cada cena tem duas escolhas ou nenhuma (sem escolhas, é um final). Cada escolha leva
+  a outra cena ou termina em um texto ("Final em texto").
+- No máximo três partes por caminho. Caminhos diferentes podem se reencontrar na mesma
+  cena; ciclos, volta à cena inicial e cena levando a ela mesma são proibidos.
+- Cada pessoa segue o próprio caminho; o caminho fica no endereço da página e não é
+  salvo na conta.
+- Origem do vídeo: enviado pela pessoa (MP4). A IA (DeepSeek) só sugere TEXTOS:
+  título, gênero, sinopse e escolhas. Ela não gera vídeos e não salva nada sozinha.
+- Geração de vídeo por IA, templates de cenários/personagens e Three.js continuam
+  como ideias futuras.
 
 ======================================================================
 4. IDENTIDADE VISUAL
@@ -102,7 +104,8 @@ Tecnologias registradas no projeto:
 - autenticação e sessões do Adonis;
 - Vite para assets e desenvolvimento;
 - Alpine.js para pequenas interações no navegador;
-- TypeScript.
+- TypeScript;
+- API da DeepSeek (texto) para sugestões de história, opcional via .env.
 
 O usuário já conhece frameworks front-end e back-end, mas está aprendendo o modelo SSR e os templates Edge. Ao explicar alterações, vale acompanhar o código com o fluxo: rota recebe a requisição -> middleware verifica condições -> controller executa a ação -> validator valida dados -> model/ORM acessa os dados -> controller escolhe uma view Edge -> servidor devolve HTML ao navegador.
 
@@ -127,152 +130,132 @@ O SSR significa que o servidor monta o HTML usando dados do banco e devolve a p�
 6. O QUE JÁ FOI IMPLEMENTADO
 ======================================================================
 
-FUNCIONALIDADES DA ENTREGA PARCIAL
+ENTREGA PARCIAL
+- Cadastro e login com sessão do Adonis; senhas guardadas com hash.
+- Catálogo público com busca por título, gênero e sinopse, ignorando acentos.
+- Página pública de cada vídeo com player (suporta HTTP Range para avançar no vídeo).
+- Envio de MP4 de até 80 MB com prévia no navegador; nome interno aleatório (UUID).
+- BO (área administrativa): listas de usuários e de vídeos, paginadas de 10 em 10,
+  protegidas por middleware (is_admin).
 
-Cadastro e login:
-- O fluxo inicial de autenticação do Adonis foi integrado ao projeto.
-- As senhas são armazenadas com hash, e a sessão mantém a pessoa autenticada.
-- Existem páginas de cadastro e login.
-- A proteção de rotas privadas depende da autenticação.
+ENTREGA FINAL
+- Meu perfil (/perfil): dados da conta e "Minhas histórias", paginadas.
+- Editar perfil (/perfil/editar): nome e e-mail únicos; troca de senha exige a atual.
+  Em erro, as senhas não ficam guardadas na sessão.
+- Remover vídeo: pelo perfil, pela página do vídeo e pelo BO, com confirmação no
+  navegador. Só o autor ou um administrador remove (Video.canBeRemovedBy). Remover a
+  cena inicial apaga a história inteira e os arquivos; remover uma cena apaga as
+  escolhas que levavam a ela.
+- Login: já existia e foi mantido.
 
-Catálogo, busca e detalhe:
-- Existe um catálogo público de vídeos.
-- É possível pesquisar conteúdo por campos textuais, incluindo título, gênero e sinopse, com busca que desconsidera diferenças de acentuação.
-- Cada vídeo pode ser aberto em uma página de detalhe/player.
-- Há um conteúdo de demonstração chamado “A porta entre as árvores”, fornecido pelo serviço de catálogo, além dos vídeos enviados e armazenados no banco. O item demonstrativo não equivale a um vídeo real gerado pela aplicação.
+EXTRAS
+- Testes: 104 testes (50 unitários e 54 funcionais), com banco e uploads isolados.
+- Factories e seeds: `node ace db:seed` cria 6 contas, 18 vídeos e a história
+  ramificada "A caminho da Rural".
+- Paginação: BO e perfil.
+- Middleware próprio: admin; além de auth e guest.
+- Mobile: layouts em coluna e tabelas com rolagem própria.
+- Nova tela/caso de uso: história ramificada com editor de cenas e escolhas
+  (/meus-videos/:id/historia), incluindo editar cena (textos e troca do vídeo).
+- Integração com IA: "Gerar com IA" no envio e "Sugerir escolhas com IA" no editor.
 
-Envio de vídeo:
-- Pessoas autenticadas podem enviar vídeos e preencher metadados.
-- O envio local aceita MP4 e aplica limite de tamanho de 80 MB.
-- O arquivo recebe nome interno baseado em UUID e é guardado em storage/videos; os metadados são gravados no banco.
-- A aplicação remove o arquivo em caso de falha ao persistir o registro, para evitar arquivo órfão naquele fluxo.
-- Há pré-visualização/progresso com JavaScript no navegador.
-- O player é servido por uma rota que suporta requisições HTTP Range, permitindo reprodução e busca dentro do arquivo.
-- Os arquivos enviados são acessíveis publicamente pelo fluxo atual; a autorização controla o envio e as páginas administrativas, não o sigilo de cada mídia.
-
-Escolhas textuais:
-- O formulário aceita duas escolhas opcionais.
-- Para cadastrar escolhas, os campos da escolha precisam ser preenchidos em conjunto: rótulo e resultado; também é possível deixar as duas opções vazias.
-- Os rótulos têm limite de 120 caracteres e os resultados, 2.000 caracteres.
-- No player, a pessoa pode abrir o caminho 1 ou o caminho 2, identificados pelo parâmetro `caminho` na URL.
-- Esse estado de escolha não é salvo no perfil nem associado a uma progressão da história.
-- Registros anteriores a essa funcionalidade podem continuar sem escolhas.
-
-Área administrativa (BO):
-- Existe permissão administrativa associada ao usuário por um campo `is_admin`.
-- Uma migration cria o campo com padrão falso para contas existentes e futuras.
-- Há middleware para restringir as rotas do BO.
-- O BO lista usuários e vídeos, com paginação de dez itens por página e ordenação do mais recente para o mais antigo.
-- Usuários comuns não devem conseguir acessar as páginas administrativas.
-- O fluxo de administração foi configurado para a conta indicada pelo usuário durante a conversa. Não registrar e-mail ou senha de acesso neste arquivo.
-
-Recuperação de acesso administrativo:
-- Foi criado um comando `commands/reset_password.ts` para ajudar a redefinir a senha local de uma conta.
-- A senha temporária é exibida no terminal e não deve ser copiada para documentação, GitHub ou mensagens públicas.
-- O fluxo foi usado para redefinir e verificar o acesso local. Este documento intencionalmente não contém credenciais.
+OUTROS PONTOS
+- Páginas de erro 403, 404 e 500 com o visual do site (components/error_page.edge).
+- Starter kit do Adonis removido: só ficaram views, componentes e CSS em uso.
+- Segurança: valores de campos e mensagens flash são escapados (o toAttrs() do Edge
+  não escapa atributos); proteção CSRF em todos os formulários.
 
 ======================================================================
 7. BANCO DE DADOS E ARQUIVOS LOCAIS
 ======================================================================
 
-- Banco local: SQLite, em `tmp/db.sqlite3`.
-- Uploads locais: `storage/videos`.
-- Banco e uploads usados por testes: `tmp/test.sqlite3` e `tmp/test-uploads/videos`.
-- Há migrations para os vídeos, para a permissão administrativa e para os campos das duas escolhas/ramificações.
-- `database/schema.ts` reflete o esquema conhecido pelo Lucid.
-- O arquivo `.env` contém configurações locais e deve permanecer fora do Git. Nunca documente valores secretos vindos dele.
-- O ambiente atual é local. Não há registro de deploy configurado ou realizado.
-
-O SQLite e o armazenamento em disco são convenientes para desenvolvimento e demonstração local. Uma implantação real requer escolher banco e armazenamento persistente adequados ao host; o disco efêmero de alguns serviços pode apagar uploads após reinício ou redeploy.
+- Banco local: SQLite, em `tmp/db.sqlite3`. Uploads: `storage/videos`.
+- Testes usam `tmp/test.sqlite3` e `tmp/test-uploads/videos`.
+- Tabelas: users, videos (com root_video_id para as cenas) e video_choices (escolha,
+  cena de destino ou texto final).
+- A migration 1794800000000 moveu as escolhas antigas, que eram quatro colunas em
+  videos, para video_choices. Ela foi testada na ida e na volta com dados reais.
+  Cuidado registrado: no SQLite, remover colunas recria a tabela, e com chaves
+  estrangeiras ativas isso pode apagar linhas filhas em cascata.
+- O `iniciar.ps1` faz backup do banco em `tmp/backups` antes de migrar (guarda os 5
+  mais recentes), e a tarefa dev migra automaticamente.
+- O `.env` contém configurações e a chave da DeepSeek; nunca vai para o Git e nunca
+  deve aparecer em documentação.
+- O ambiente é local; não há deploy configurado.
 
 ======================================================================
-8. TESTES E VERIFICAÇÕES JÁ REGISTRADOS
+8. TESTES E VERIFICAÇÕES
 ======================================================================
 
-Na etapa anterior, foram registrados 20 testes funcionais passando: 8 do BO, 4 do catálogo e 8 do envio de vídeo. Também foi registrado um build bem-sucedido antes da inclusão do comando de redefinição de senha. Depois da inclusão, a verificação de tipos (`typecheck`) foi concluída com sucesso.
-
-Esses resultados refletem o momento das execuções anteriores. Eles não substituem uma nova execução depois de alterações futuras. Este documento não afirma que os testes foram executados novamente em 07/12/2026.
+Em 08/12/2026: typecheck sem erros, build concluído e 104 testes passando
+(`npm test`). Os testes da IA usam um servidor local que imita a DeepSeek
+(tests/helpers/fake_deepseek.ts); nenhum teste gasta crédito. Os fluxos principais
+também foram percorridos num navegador real (Chrome) no desktop e no celular.
 
 ======================================================================
 9. COMO RODAR E EXPLORAR O PROJETO
 ======================================================================
 
-Há um script auxiliar chamado `iniciar.ps1` na raiz do projeto, que reúne tarefas comuns. A partir da pasta `entrelinhas`, no PowerShell, use:
+Windows (PowerShell), na pasta do projeto:
 
-  .\iniciar.ps1
-
-O script também aceita tarefas identificadas na implementação, incluindo:
-
-  .\iniciar.ps1 -Tarefa dev
-  .\iniciar.ps1 -Tarefa build
-  .\iniciar.ps1 -Tarefa typecheck
+  .\iniciar.ps1                       # migra o banco (com backup) e sobe o site
+  .\iniciar.ps1 -Tarefa migrar        # só o backup e as migrations
+  .\iniciar.ps1 -Tarefa seed          # popula o banco de exemplo
   .\iniciar.ps1 -Tarefa test
-  .\iniciar.ps1 -Tarefa admin -Email "email-da-conta"
+  .\iniciar.ps1 -Tarefa admin -Email "email-da-conta"   (-Revogar para tirar)
 
-O parâmetro admin pode também ter uma opção de revogação (`-Revogar`). Consulte `iniciar.ps1` antes de usar comandos administrativos. Não compartilhe a senha temporária exibida pelo comando de redefinição.
+Linux/macOS:
 
-Para aprender o fluxo, escolha uma funcionalidade simples e siga a mesma trilha pelo projeto:
-1. encontre a URL em `start/routes.ts`;
-2. localize o método do controller associado;
-3. observe o validator chamado pelo controller;
-4. veja se o controller usa um model Lucid ou service;
-5. localize a view Edge que recebe os dados;
-6. confira a migration para entender de onde vêm as colunas;
-7. acompanhe como o formulário envia os dados e como a resposta HTML volta ao navegador.
+  node ace migration:run && npm run dev
+  node ace db:seed
+  npm test
 
-Um bom primeiro exercício didático é seguir o envio de um vídeo do formulário até o registro salvo e a página de detalhe. Isso mostra rotas, validação, upload, ORM, view SSR e JavaScript do cliente em um fluxo real.
+O site abre em http://localhost:3333. Para a IA, coloque DEEPSEEK_API_KEY no .env e
+reinicie o servidor; sem a chave, os botões de IA não aparecem.
+
+Para aprender o fluxo, siga uma funcionalidade pelo código: rota em start/routes.ts
+→ middleware → controller → validator → model/service → view Edge. Bons exemplos:
+remover vídeo (VideosController.destroy) e ligar escolhas (StoryController e
+app/services/story_graph.ts).
 
 ======================================================================
-10. DOCUMENTAÇÃO JÁ EXISTENTE
+10. DOCUMENTAÇÃO
 ======================================================================
 
-Na pasta `docs` há guias produzidos para acompanhar as etapas e explicar o projeto. Os nomes registrados são:
-- `PRIMEIROS-PASSOS.md`
-- `ETAPA-1-ENVIO.md`
-- `ETAPA-2-CATALOGO.md`
-- `ETAPA-3-BO.md`
-- `ETAPA-4-ESCOLHAS.md`
-- `GUIA-DO-PROJETO-E-ADONIS.md`
-- `ROTEIRO-VIDEO-ENTREGA-PARCIAL.md`
-
-O README também direciona à documentação. Este arquivo `.txt` é um panorama consolidado; os guias por etapa podem conter mais detalhes operacionais.
+Na pasta docs:
+- PRIMEIROS-PASSOS.md e GUIA-DO-PROJETO-E-ADONIS.md: como o projeto e o Adonis funcionam.
+- ETAPA-1-ENVIO.md a ETAPA-4-ESCOLHAS.md: entrega parcial.
+- ETAPA-5-ENTREGA-FINAL.md: perfil, remoção, extras, páginas de erro e segurança.
+- ETAPA-6-HISTORIA-RAMIFICADA.md: grafo de cenas.
+- ETAPA-7-IA-TEXTO.md: sugestões com a DeepSeek.
+- ROTEIRO-VIDEO-ENTREGA-PARCIAL.md, ROTEIRO-VIDEO-ENTREGA-FINAL.md,
+  ROTEIRO-VIDEO-CODIGO.md e ROTEIRO-APRESENTACAO-FINAL.md: roteiros de gravação e
+  de apresentação. BRIEFING-EDICAO.md: orientações para quem edita o vídeo.
 
 ======================================================================
 11. O QUE AINDA FALTA OU DEVE SER CONFIRMADO
 ======================================================================
 
-Antes de declarar a entrega acadêmica concluída, confira no código e com o professor:
-- se Cadastro, BO de usuários, BO de vídeos, busca, detalhe e envio continuam acessíveis e demonstráveis;
-- se o repositório GitHub está associado, se o trabalho atual está commitado e se foi criada a tag exigida para cada entrega. O histórico disponível não confirma remoto/commit/tag;
-- se o vídeo de demonstração da entrega parcial foi gravado e enviado. A conversa registra que ele ainda precisava ser gravado; não há confirmação de entrega;
-- quais páginas e casos de uso a entrega final ainda exige: remover vídeo, perfil, editar perfil, login e duas extras;
-- se testes, autorização e validação cobrem os fluxos finais;
-- se a especificação requer que o tema de e-commerce seja explicitado na apresentação como catálogo/loja de vídeos;
-- prazo real e ano da entrega, pois “11/11” foi mencionado sem ano e a data registrada aqui é posterior.
+- Commit, push e tags no GitHub: `entrega-parcial` (commit inicial) e
+  `entrega-final`. Até 08/12/2026 o repositório tinha um único commit e nenhuma tag.
+- Confirmar com o professor o prazo, o tempo da apresentação e se os extras escolhidos
+  contam como esperado.
+- Testar o `.\iniciar.ps1` no Windows antes da apresentação (as tarefas novas não
+  puderam ser executadas no Linux em que foram escritas).
 
-FUNCIONALIDADES DE PRODUTO AINDA FUTURAS, NÃO IMPLEMENTADAS:
-- geração automática de roteiro ou vídeo dentro do site;
-- integração com modelos de IA ou com a assinatura ChatGPT Plus;
-- editor visual de personagens/cenários;
-- Three.js ou animação 3D;
-- capítulos conectados como grafo de história;
-- salvamento individual e persistente de escolhas/progresso;
-- caminhos que se reencontram;
-- duração/verticalidade garantidas automaticamente para todo upload;
-- publicação em hospedagem externa ou YouTube.
-
-Não apresentar essas ideias como funções concluídas. Na demonstração atual, mostre as escolhas textuais e explique o limite do protótipo.
+Ideias futuras, não implementadas:
+- Salvar na conta o caminho percorrido ("continuar de onde parei").
+- Paginação no catálogo.
+- Geração de vídeo por IA, templates de personagens/cenários e Three.js.
+- Publicação em hospedagem externa.
 
 ======================================================================
 12. ORDEM SUGERIDA PARA CONTINUAR
 ======================================================================
 
-1. Abrir a aplicação e conferir os fluxos da entrega parcial com contas de usuário comum e administrador.
-2. Identificar as rotas, controllers e views correspondentes para conseguir explicar o código ao professor.
-3. Confirmar o estado do Git e criar commits/tags conforme as regras da disciplina; não assumir que já existe um remoto.
-4. Escolher as duas funcionalidades extras que melhor cabem no tempo. Paginação já existe no BO; escolhas textuais já existem no produto e podem ser candidatas, mas confirmar com o professor se contam como extras e se devem aparecer no catálogo.
-5. Implementar e demonstrar as telas finais que faltarem: remover vídeo, perfil, editar perfil e controles de login/autorização.
-6. Planejar a história interativa mais completa somente depois dos requisitos acadêmicos obrigatórios: associar cada escolha a um capítulo, manter o progresso independente por usuário e permitir convergência quando fizer sentido.
-7. Deixar geração automática de vídeo, templates de cenário/personagem e Three.js para uma etapa futura, a menos que o escopo e o prazo permitam.
+1. Rodar `.\iniciar.ps1` no Windows e conferir os fluxos com conta comum e admin.
+2. Ensaiar a apresentação com o docs/ROTEIRO-APRESENTACAO-FINAL.md.
+3. Fazer commit, push e as tags das entregas.
+4. Se sobrar tempo: salvar na conta o caminho percorrido.
 
 FIM DO CONTEXTO

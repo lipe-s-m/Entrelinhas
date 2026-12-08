@@ -6,7 +6,7 @@
         <h1 id="bo-title">Vídeos</h1>
         <p class="bo-description">Envios da comunidade, do mais recente para o mais antigo.</p>
       </div>
-      <span class="bo-total">{{ videos.total }} {{ videos.total === 1 ? 'vídeo' : 'vídeos' }}</span>
+      <span class="bo-total">{{ `${videos.total} ${videos.total === 1 ? 'vídeo' : 'vídeos'}` }}</span>
     </header>
     @!backofficeNav({ active: 'videos' })
     <div class="bo-table-frame">
@@ -20,7 +20,7 @@
               <th scope="col">Gênero</th>
               <th scope="col">Tamanho</th>
               <th scope="col">Envio</th>
-              <th scope="col">Ação</th>
+              <th scope="col">Ações</th>
             </tr>
           </thead>
           <tbody>
@@ -28,7 +28,11 @@
               <tr>
                 <th scope="row">
                   <span class="bo-row-title">{{ video.title }}</span><span class="bo-row-id">
-                    #{{ video.id }}
+                    #{{ video.id }}{{
+                      video.rootVideoId
+                        ? ` · cena da história #${video.rootVideoId}`
+                        : ''
+                    }}
                   </span>
                 </th>
                 <td>{{ video.author?.fullName || 'Autor da comunidade' }}</td>
@@ -44,15 +48,26 @@
                   </time>
                 </td>
                 <td>
-                  <a
-                    class="bo-watch-link"
-                    href="/videos/assistir/{{ video.id }}"
-                    aria-label="Assistir {{ video.title }}"
-                  >
-                    Assistir 
+                  <div class="bo-row-actions">
+                    <a
+                      class="bo-watch-link"
+                      href="/videos/assistir/{{ video.id }}"
+                      aria-label="Assistir {{ video.title }}"
+                    >
+                      
+                      Assistir
 
-                    @svg('lucide:arrow-up-right', { width: 16, height: 16 })
-                  </a>
+                      @svg('lucide:arrow-up-right', { width: 16, height: 16 })
+                    </a>
+                    @!deleteVideoButton({
+                      video,
+                      origin: 'bo',
+                      compact: true,
+                      message: Number(video.$extras.scenes_count)
+                        ? `Remover a história "${video.title}" e suas ${Number(video.$extras.scenes_count)} cenas seguintes? Essa ação não pode ser desfeita.`
+                        : undefined,
+                    })
+                  </div>
                 </td>
               </tr>
             @else

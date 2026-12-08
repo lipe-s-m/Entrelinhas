@@ -26,26 +26,19 @@
       })
       @!field.error()
     @end
-    @!button({
-      text: 'Entrar',
-      type: 'submit',
-      block: true,
-      style: 'margin-top: 4px;',
-      'x-bind:disabled': 'submitting',
-      'x-text': "submitting ? 'Entrando…' : 'Entrar'",
-    })
+
+    <button
+      class="story-button auth-submit"
+      type="submit"
+      x-bind:disabled="submitting"
+      x-text="submitting ? 'Entrando…' : 'Entrar'"
+    >
+      Entrar
+    </button>
   @end
 
   <p class="auth__foot">
-    
-    
-
     Primeira vez por aqui?
-
-
-
-    @link({ route: 'new_account.create', class: 'il' })
-      Criar conta
-    @end
+    <a class="text-link" href="/signup">Criar conta</a>
   </p>
 @end

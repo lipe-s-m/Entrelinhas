@@ -1,38 +1,11 @@
 import { randomUUID } from 'node:crypto'
 import { test } from '@japa/runner'
 import testUtils from '@adonisjs/core/services/test_utils'
-import env from '#start/env'
+import { createBrowserSession, csrfToken } from '#tests/helpers/browser'
 import User from '#models/user'
 import Video from '#models/video'
 
 const paths = ['/bo', '/bo/usuarios', '/bo/videos']
-
-function browserSession() {
-  const cookies = new Map<string, string>()
-  return async (url: string, options: RequestInit = {}) => {
-    const headers = new Headers(options.headers)
-    headers.set('Accept', 'text/html')
-    if (cookies.size) headers.set('Cookie', [...cookies].map(([k, v]) => `${k}=${v}`).join('; '))
-    const response = await fetch(`http://localhost:${env.get('PORT')}${url}`, {
-      ...options,
-      headers,
-      redirect: 'manual',
-    })
-    for (const cookie of response.headers.getSetCookie()) {
-      const pair = cookie.split(';', 1)[0]
-      const index = pair.indexOf('=')
-      cookies.set(pair.slice(0, index), pair.slice(index + 1))
-    }
-    return response
-  }
-}
-
-function csrfToken(html: string) {
-  const input = html.match(/<input[^>]*name=['"]_csrf['"][^>]*>/)?.[0]
-  const token = input?.match(/value=['"]([^'"]+)['"]/)?.[1]
-  if (!token) throw new Error('Formulário sem token CSRF')
-  return token
-}
 
 async function login(isAdmin = false) {
   const user = await User.create({
@@ -41,7 +14,7 @@ async function login(isAdmin = false) {
     password: 'SenhaTeste123!',
     isAdmin,
   })
-  const request = browserSession()
+  const request = createBrowserSession()
   const page = await request('/login')
   const response = await request('/login', {
     method: 'POST',
@@ -74,7 +47,7 @@ test.group('Backoffice', (group) => {
 
   test('exige login em todas as rotas do BO', async ({ assert }) => {
     for (const path of paths) {
-      const response = await browserSession()(path)
+      const response = await createBrowserSession()(path)
       assert.equal(response.status, 302)
       assert.equal(response.headers.get('location'), '/login')
       await response.arrayBuffer()
@@ -94,9 +67,9 @@ test.group('Backoffice', (group) => {
       assert.notInclude(html, user.email)
       assert.notInclude(html, entry.title)
     }
-    const dashboard = await (await request('/dashboard')).text()
-    assert.notInclude(dashboard, 'Abrir área administrativa')
-    assert.notInclude(dashboard, 'href="/bo/videos"')
+    const profile = await (await request('/perfil')).text()
+    assert.notInclude(profile, 'Abrir área administrativa')
+    assert.notInclude(profile, 'href="/bo/videos"')
   })
 
   test('lista usuários com permissão e data, escapando conteúdo e omitindo senhas', async ({
@@ -122,8 +95,8 @@ test.group('Backoffice', (group) => {
     assert.equal(landing.status, 302)
     assert.equal(landing.headers.get('location'), '/bo/videos')
     await landing.arrayBuffer()
-    const dashboard = await (await request('/dashboard')).text()
-    assert.include(dashboard, 'Abrir área administrativa')
+    const profile = await (await request('/perfil')).text()
+    assert.include(profile, 'Abrir área administrativa')
   })
 
   test('lista vídeos reais, autor e link público, com estado vazio antes do envio', async ({
@@ -207,7 +180,7 @@ test.group('Backoffice', (group) => {
   test('cadastro público não permite se tornar administrador enviando campos extras', async ({
     assert,
   }) => {
-    const request = browserSession()
+    const request = createBrowserSession()
     const form = await request('/signup')
     const email = 'tentativa-admin@example.test'
     const response = await request('/signup', {

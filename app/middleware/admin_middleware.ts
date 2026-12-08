@@ -6,7 +6,12 @@ export default class AdminMiddleware {
   async handle({ auth, response, view }: HttpContext, next: NextFn) {
     response.header('Cache-Control', 'private, no-store')
     if (!auth.user?.isAdmin) {
-      return response.status(403).send(await view.render('pages/backoffice/forbidden'))
+      return response.status(403).send(
+        await view.render('pages/errors/forbidden', {
+          title: 'Acesso restrito',
+          message: 'Esta área é exclusiva para administradores.',
+        })
+      )
     }
 
     return next()

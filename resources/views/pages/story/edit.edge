@@ -1,0 +1,102 @@
+@layouts.site({ title: `Montar: ${opening.title}`, section: 'profile' })
+  <a class="back-link" href="/perfil">
+    @svg('lucide:arrow-left', { width: 17, height: 17 })
+    
+    Voltar ao perfil
+
+  </a>
+  <header class="upload-heading">
+    <p class="story-eyebrow">
+      @svg('lucide:git-fork', { width: 17, height: 17 })
+      
+      Montar história
+
+    </p>
+    <h1>{{ opening.title }}</h1>
+    <p>
+      Cada cena é um vídeo. Ligue as escolhas de uma cena às próximas: a história pode ter até
+      {{ maxStoryParts }}
+      partes, e duas escolhas de cenas diferentes podem levar ao mesmo lugar.
+    </p>
+  </header>
+
+  <div class="story-map">
+    @each(part in Array.from({ length: maxStoryParts }, (_, index) => index + 1))
+      <section class="story-part" aria-labelledby="part-{{ part }}">
+        <h2 id="part-{{ part }}" class="story-part-title">Parte {{ part }}</h2>
+        @each(scene in scenes.filter((item) => parts.get(item.id) === part))
+          @include('partials/story_scene_card')
+        @else
+          <p class="story-part-empty">Nenhuma cena ligada nesta parte ainda.</p>
+        @end
+      </section>
+    @end
+  </div>
+  @let(loose = scenes.filter((item) => !parts.has(item.id)))
+  @if(loose.length)
+    <section class="story-part story-loose" aria-labelledby="loose-title">
+      <h2 id="loose-title" class="story-part-title">Cenas ainda sem ligação</h2>
+      <p class="upload-section-description">
+        Nenhuma escolha leva a estas cenas. Edite as escolhas de uma cena anterior para ligá-las.
+      </p>
+      @each(scene in loose)
+        @include('partials/story_scene_card')
+      @end
+    </section>
+  @end
+  @form({
+    route: 'story.scenes.store',
+    routeParams: { id: opening.id },
+    enctype: 'multipart/form-data',
+    class: 'upload-panel story-new-scene',
+    id: 'adicionar-cena',
+    'data-video-upload': 'true',
+  })
+    <h2>Adicionar cena</h2>
+    <p class="upload-section-description">
+      Envie o vídeo da próxima parte. Depois, edite as escolhas de uma cena para levar até ela.
+    </p>
+    @field.root({ name: 'title' })
+      @!field.label({ text: 'Título da cena' })
+      @!input.control({
+        placeholder: 'Ex.: Pela floresta',
+        required: true,
+        minlength: 3,
+        maxlength: 120,
+      })
+      @!field.error()
+    @end
+    @field.root({ name: 'synopsis' })
+      @!field.label({ text: 'Descrição (opcional)' })
+      @!textarea.control({ rows: 3, maxlength: 2000 })
+      @!field.error()
+    @end
+    @field.root({ name: 'video' })
+      @!field.label({ text: 'Vídeo da cena (MP4 de até 80 MB)' })
+      @!input.control({
+        type: 'file',
+        accept: '.mp4,video/mp4',
+        required: true,
+        'data-video-file': 'true',
+      })
+      @!field.error()
+    @end
+
+    <p class="upload-file-status" data-file-status aria-live="polite">Nenhum vídeo selecionado.</p>
+    <div class="upload-preview" data-upload-preview hidden>
+      <video
+        controls
+        playsinline
+        preload="metadata"
+        data-video-preview
+        aria-label="Prévia da cena"
+      ></video>
+    </div>
+    <div class="upload-actions">
+      <button class="story-button" type="submit" data-upload-submit>
+        @svg('lucide:upload', { width: 18, height: 18 })
+        <span>Enviar vídeo</span>
+      </button>
+    </div>
+  @end
+@end

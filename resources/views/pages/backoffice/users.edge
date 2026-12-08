@@ -6,10 +6,7 @@
         <h1 id="bo-title">Usuários</h1>
         <p class="bo-description">Contas cadastradas na comunidade.</p>
       </div>
-      <span class="bo-total">
-        {{ users.total }}
-        {{ users.total === 1 ? 'usuário' : 'usuários' }}
-      </span>
+      <span class="bo-total">{{ `${users.total} ${users.total === 1 ? 'usuário' : 'usuários'}` }}</span>
     </header>
     @!backofficeNav({ active: 'users' })
     <div class="bo-table-frame">

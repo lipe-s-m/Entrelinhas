@@ -1,0 +1,115 @@
+@layouts.site({ title: 'Meu perfil', section: 'profile' })
+  <section class="profile-card" aria-labelledby="profile-title">
+    @!avatar({ initials: user.initials, class: 'profile-avatar', 'aria-hidden': 'true' })
+    <div class="profile-info">
+      <p class="story-eyebrow">Meu perfil</p>
+      <h1 id="profile-title">{{ user.fullName || 'Aventureiro sem nome' }}</h1>
+      <div class="story-meta">
+        <span>
+          @svg('lucide:mail', { width: 16, height: 16 })
+          {{ user.email }}
+        </span>
+        <span>
+          @svg('lucide:calendar-days', { width: 16, height: 16 })
+          
+          Membro desde
+          {{ user.createdAt.setZone('America/Sao_Paulo').toFormat('dd/MM/yyyy') }}
+        </span>
+        @if(user.isAdmin)
+          <span class="bo-badge bo-badge-admin">Administrador</span>
+        @end
+      </div>
+      <div class="profile-actions">
+        <a class="story-button" href="/perfil/editar">
+          @svg('lucide:pencil', { width: 18, height: 18 })
+          
+          Editar perfil
+
+        </a>
+        <a class="text-link" href="/videos/enviar">Enviar vídeo</a>
+        @if(user.isAdmin)
+          <a class="text-link" href="/bo/videos">Abrir área administrativa</a>
+        @end
+        @form({ route: 'session.destroy', method: 'POST' })
+          <button class="text-link" type="submit">Sair da conta</button>
+        @end
+      </div>
+    </div>
+  </section>
+
+  <section class="bo-section" aria-labelledby="my-videos-title">
+    <header class="bo-heading">
+      <div>
+        <h2 id="my-videos-title" class="profile-section-title">Minhas histórias</h2>
+        <p class="bo-description">
+          Histórias que você publicou, da mais recente para a mais antiga. Em "Montar" você adiciona cenas e liga as escolhas.
+        </p>
+      </div>
+      <span class="bo-total">{{ `${videos.total} ${videos.total === 1 ? 'história' : 'histórias'}` }}</span>
+    </header>
+    <div class="bo-table-frame">
+      <div class="bo-table-scroll" role="region" aria-label="Meus vídeos" tabindex="0">
+        <table class="bo-table profile-videos-table">
+          <caption>Histórias enviadas por você</caption>
+          <thead>
+            <tr>
+              <th scope="col">História</th>
+              <th scope="col">Gênero</th>
+              <th scope="col">Cenas</th>
+              <th scope="col">Envio</th>
+              <th scope="col">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            @each(video in videos)
+              <tr>
+                <th scope="row"><span class="bo-row-title">{{ video.title }}</span></th>
+                <td><span class="bo-badge">{{ video.genre }}</span></td>
+                <td class="bo-date">{{ Number(video.$extras.scenes_count) + 1 }}</td>
+                <td class="bo-date">
+                  <time datetime="{{ video.createdAt.toISO() }}">
+                    {{
+                      video.createdAt
+                        .setZone('America/Sao_Paulo')
+                        .toFormat('dd/MM/yyyy')
+                    }}
+                  </time>
+                </td>
+                <td>
+                  <div class="bo-row-actions">
+                    <a
+                      class="bo-watch-link"
+                      href="/videos/assistir/{{ video.id }}"
+                      aria-label="Assistir {{ video.title }}"
+                    >
+                      
+                      Assistir
+
+                      @svg('lucide:arrow-up-right', { width: 16, height: 16 })
+                    </a>
+                    <a class="bo-watch-link" href="/meus-videos/{{ video.id }}/historia">Montar</a>
+                    @!deleteVideoButton({
+                      video,
+                      compact: true,
+                      message: Number(video.$extras.scenes_count)
+                        ? `Remover a história "${video.title}" e suas ${Number(video.$extras.scenes_count)} cenas seguintes? Essa ação não pode ser desfeita.`
+                        : undefined,
+                    })
+                  </div>
+                </td>
+              </tr>
+            @else
+              <tr>
+                <td colspan="5" class="bo-empty">
+                  Você ainda não enviou histórias.
+                  <a class="text-link" href="/videos/enviar">Enviar o primeiro</a>
+                </td>
+              </tr>
+            @end
+          </tbody>
+        </table>
+      </div>
+    </div>
+    @!backofficePagination({ records: videos })
+  </section>
+@end

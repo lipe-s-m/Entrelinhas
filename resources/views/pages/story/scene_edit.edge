@@ -1,0 +1,98 @@
+@let(isOpening = scene.id === opening.id)
+@layouts.site({ title: `Editar: ${scene.title}`, section: 'profile' })
+  <a class="back-link" href="/meus-videos/{{ opening.id }}/historia">
+    @svg('lucide:arrow-left', { width: 17, height: 17 })
+    Voltar à história
+  </a>
+  <header class="upload-heading">
+    <p class="story-eyebrow">
+      @svg('lucide:pencil', { width: 17, height: 17 })
+      {{ isOpening ? 'Cena inicial' : opening.title }}
+    </p>
+    <h1>Editar cena</h1>
+    <p>
+      {{ isOpening
+        ? 'A cena inicial é a história no catálogo: o título, a sinopse e o gênero aparecem no cartão. O gênero vale para todas as cenas.'
+        : 'Mude o título e a descrição. As escolhas que levam a esta cena continuam ligadas a ela.' }}
+    </p>
+  </header>
+
+  @form({
+    route: 'story.scenes.update',
+    routeParams: { id: opening.id, sceneId: scene.id },
+    enctype: 'multipart/form-data',
+    class: 'video-upload-form',
+    'data-video-upload': 'true',
+  })
+    <section class="upload-panel" aria-labelledby="scene-text-heading">
+      <h2 id="scene-text-heading">Textos</h2>
+      @field.root({ name: 'title' })
+        @!field.label({ text: 'Título' })
+        @!input.control({ value: scene.title, required: true, minlength: 3, maxlength: 120 })
+        @!field.error()
+      @end
+      @if(isOpening)
+        @field.root({ name: 'genre' })
+          @!field.label({ text: 'Gênero' })
+          @!select.control({
+            required: true,
+            options: genres.map((genre) => ({
+              ...genre,
+              isSelected: !old('genre') && genre.value === scene.genre,
+            })),
+          })
+          @!field.error()
+        @end
+      @end
+      @field.root({ name: 'synopsis' })
+        @!field.label({ text: isOpening ? 'Sinopse' : 'Descrição (opcional)' })
+        @!textarea.control({
+          value: scene.synopsis,
+          rows: 5,
+          required: isOpening,
+          minlength: isOpening ? 10 : undefined,
+          maxlength: 2000,
+        })
+        @!field.error()
+      @end
+    </section>
+
+    <section class="upload-panel" aria-labelledby="scene-video-heading">
+      <h2 id="scene-video-heading">Vídeo</h2>
+      <p class="upload-section-description">
+        Este é o vídeo atual. Para trocar, selecione outro MP4 de até 80 MB; se não selecionar, ele continua o mesmo.
+      </p>
+      <div class="uploaded-player scene-current-video">
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          src="/videos/assistir/{{ scene.id }}/arquivo"
+          aria-label="Vídeo atual: {{ scene.title }}"
+        ></video>
+      </div>
+      @field.root({ name: 'video' })
+        @!field.label({ text: 'Trocar vídeo (opcional)' })
+        @!input.control({ type: 'file', accept: '.mp4,video/mp4', 'data-video-file': 'true' })
+        @!field.error()
+      @end
+      <p class="upload-file-status" data-file-status aria-live="polite">Nenhum vídeo novo selecionado.</p>
+      <div class="upload-preview" data-upload-preview hidden>
+        <h3>Prévia do vídeo novo</h3>
+        <video controls playsinline preload="metadata" data-video-preview aria-label="Prévia do vídeo novo"></video>
+      </div>
+    </section>
+
+    <div class="upload-actions">
+      <a class="text-link" href="/meus-videos/{{ opening.id }}/historia">Cancelar</a><button
+        class="story-button"
+        type="submit"
+        data-upload-submit
+        data-busy-label="Salvando cena…"
+      >
+        @svg('lucide:save', { width: 18, height: 18 })
+        <span>Salvar cena</span>
+      </button>
+    </div>
+  @end
+@end

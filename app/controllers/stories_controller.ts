@@ -13,7 +13,11 @@ export default class StoriesController {
         .toLocaleLowerCase('pt-BR')
 
     // preload busca os autores sem fazer uma consulta separada para cada vídeo.
+    // Só as cenas iniciais representam histórias no catálogo.
     const videos = await Video.query()
+      .whereNull('rootVideoId')
+      .withCount('choices')
+      .withCount('scenes')
       .preload('author', (query) => query.select(['id', 'fullName']))
       .orderBy('createdAt', 'desc')
       .orderBy('id', 'desc')
@@ -27,13 +31,15 @@ export default class StoriesController {
       url: `/videos/assistir/${video.id}`,
       cover: null,
       duration: 'MP4',
-      choicesCount: video.choices.length,
+      choicesCount: Number(video.$extras.choices_count),
+      scenesCount: Number(video.$extras.scenes_count),
     }))
     const demoStories = storyCatalog.map((story) => ({
       ...story,
       kind: 'demo' as const,
       url: `/videos/${story.slug}`,
       choicesCount: story.choices.length,
+      scenesCount: 0,
     }))
     const stories = [...uploadedStories, ...demoStories].filter((story) =>
       normalize(`${story.title} ${story.genre} ${story.synopsis}`).includes(normalize(search))
@@ -47,7 +53,7 @@ export default class StoriesController {
     const story = storyCatalog.find((item) => item.slug === params.slug)
     if (!story) {
       response.status(404)
-      return view.render('pages/stories/not_found')
+      return view.render('pages/errors/not_found')
     }
 
     const chosenPath = story.choices.find((choice) => choice.id === request.input('caminho'))

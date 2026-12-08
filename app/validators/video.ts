@@ -50,7 +50,13 @@ uploadVideoValidator.messagesProvider = new SimpleMessagesProvider(
     'file': 'Selecione um arquivo de vídeo MP4.',
     'file.size': 'O vídeo deve ter no máximo 80 MB.',
     'file.extname': 'Envie um vídeo no formato MP4.',
-    'requiredWhen': 'Para adicionar escolhas, preencha também {{ field }}.',
+    // requiredWhen informa a regra "required"; por isso a mensagem é definida por campo.
+    'choiceOneLabel.required': 'Para adicionar escolhas, preencha também o texto da escolha 1.',
+    'choiceOneResult.required':
+      'Para adicionar escolhas, preencha também o resultado da escolha 1.',
+    'choiceTwoLabel.required': 'Para adicionar escolhas, preencha também o texto da escolha 2.',
+    'choiceTwoResult.required':
+      'Para adicionar escolhas, preencha também o resultado da escolha 2.',
   },
   {
     title: 'título',
