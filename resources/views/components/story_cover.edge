@@ -1,0 +1,29 @@
+@if(story.cover)
+  <div class="story-cover">
+    <img
+      src="{{ story.cover }}"
+      alt="Lia diante de uma porta misteriosa em uma floresta verde"
+      width="360"
+      height="520"
+    />
+    <span class="duration-label">
+      @svg('lucide:clock-3', { width: 13, height: 13 })
+      {{ story.duration }}
+    </span>
+  </div>
+@else
+  <div
+    class="story-cover uploaded-cover"
+    aria-label="Vídeo de {{ story.genre }}: {{ story.title }}"
+  >
+    <span class="uploaded-cover-icon">
+      @svg('lucide:clapperboard', { width: 45, height: 45 })
+    </span>
+    <span class="uploaded-cover-genre">{{ story.genre }}</span>
+    <span class="duration-label">
+      @svg('lucide:film', { width: 14, height: 14 })
+      
+ MP4
+    </span>
+  </div>
+@end

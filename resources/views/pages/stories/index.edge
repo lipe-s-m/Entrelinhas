@@ -1,0 +1,104 @@
+@layouts.site({ title: 'Explore histórias' })
+  <section class="intro-section" aria-labelledby="page-title">
+    <div>
+      <h1 id="page-title">
+        
+
+        Pequenas histórias.
+
+
+        <br />
+        
+
+        Grandes escolhas.
+
+
+      </h1>
+    </div>
+    <span class="intro-note">
+      @svg('lucide:route', { width: 21, height: 21 })
+      
+
+
+        Assista, descubra e decida. O próximo capítulo começa com você.
+
+
+    </span>
+  </section>
+
+  <form class="catalog-search" action="/videos" method="GET" role="search">
+    <label for="story-search">Encontre sua próxima aventura</label>
+    <div class="search-row">
+      <div class="search-input-wrap">
+        @svg('lucide:search', { width: 20, height: 20 })
+        <input
+          id="story-search"
+          type="search"
+          name="q"
+          value="{{ search }}"
+          maxlength="100"
+          placeholder="Busque por título, gênero ou sinopse…"
+        />
+      </div>
+      <button class="story-button" type="submit">Buscar</button>
+    </div>
+  </form>
+
+  <section class="catalog-results" aria-label="Histórias disponíveis">
+    @if(search)
+      <div class="result-summary">
+        <p>
+          {{ stories.length }}
+          {{ stories.length === 1 ? 'história encontrada' : 'histórias encontradas' }}
+          para “{{ search }}”
+        </p>
+        <a href="/videos">Limpar busca</a>
+      </div>
+    @end
+    @each(story in stories)
+      @!storyCard({ story })
+    @else
+      <div class="empty-results">
+        @svg('lucide:search-x', { width: 34, height: 34 })
+        <h2>Nenhuma história por aqui… ainda!</h2>
+        <p>Tente outro título ou procure por “fantasia”.</p>
+        <a class="story-button" href="/videos">Ver todas as histórias</a>
+      </div>
+    @end
+  </section>
+
+  <section id="como-funciona" class="how-section" aria-labelledby="how-title">
+    <div class="section-heading">
+      <h2 id="how-title">Uma aventura do seu jeito</h2>
+    </div>
+    <div class="how-grid">
+      <div class="how-step">
+        <span class="step-icon">
+          @svg('lucide:compass', { width: 22, height: 22 })
+        </span>
+        <div>
+          <h3>Encontre uma história</h3>
+          <p>Escolha um universo que desperte sua curiosidade.</p>
+        </div>
+      </div>
+      <div class="how-step">
+        <span class="step-icon">
+          @svg('lucide:clapperboard', { width: 22, height: 22 })
+        </span>
+        <div>
+          <h3>Entre na aventura</h3>
+          <p>Conheça os personagens e descubra o dilema.</p>
+        </div>
+      </div>
+      <div class="how-step">
+        <span class="step-icon">
+          @svg('lucide:git-fork', { width: 22, height: 22 })
+        </span>
+        <div>
+          <h3>Decida o caminho</h3>
+          <p>Sua escolha muda o que acontece depois.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+@end

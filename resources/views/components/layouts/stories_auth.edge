@@ -1,0 +1,4 @@
+@layouts.site({ title: 'Sua conta' })
+  <section class="account-panel">{{{ await $slots.main() }}}</section>
+  @include('partials/flash_alerts')
+@end

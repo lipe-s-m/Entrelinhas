@@ -1,0 +1,60 @@
+@layouts.site({ title: 'Usuários · BO', section: 'backoffice' })
+  <section class="bo-section" aria-labelledby="bo-title">
+    <header class="bo-heading">
+      <div>
+        <p class="story-eyebrow">Área administrativa</p>
+        <h1 id="bo-title">Usuários</h1>
+        <p class="bo-description">Contas cadastradas na comunidade.</p>
+      </div>
+      <span class="bo-total">
+        {{ users.total }}
+        {{ users.total === 1 ? 'usuário' : 'usuários' }}
+      </span>
+    </header>
+    @!backofficeNav({ active: 'users' })
+    <div class="bo-table-frame">
+      <div class="bo-table-scroll" role="region" aria-label="Lista de usuários" tabindex="0">
+        <table class="bo-table bo-users-table">
+          <caption>Usuários cadastrados, do mais recente para o mais antigo</caption>
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Nome</th>
+              <th scope="col">E-mail</th>
+              <th scope="col">Acesso</th>
+              <th scope="col">Cadastro</th>
+            </tr>
+          </thead>
+          <tbody>
+            @each(user in users)
+              <tr>
+                <td class="bo-id">#{{ user.id }}</td>
+                <th scope="row">{{ user.fullName || 'Nome não informado' }}</th>
+                <td>{{ user.email }}</td>
+                <td>
+                  <span class="bo-badge {{ user.isAdmin ? 'bo-badge-admin' : '' }}">
+                    {{ user.isAdmin ? 'Administrador' : 'Usuário' }}
+                  </span>
+                </td>
+                <td class="bo-date">
+                  <time datetime="{{ user.createdAt.toISO() }}">
+                    {{
+                      user.createdAt
+                        .setZone('America/Sao_Paulo')
+                        .toFormat('dd/MM/yyyy')
+                    }}
+                  </time>
+                </td>
+              </tr>
+            @else
+              <tr>
+                <td colspan="5" class="bo-empty">Nenhum usuário cadastrado.</td>
+              </tr>
+            @end
+          </tbody>
+        </table>
+      </div>
+    </div>
+    @!backofficePagination({ records: users })
+  </section>
+@end

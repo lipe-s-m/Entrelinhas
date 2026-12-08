@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="520" viewBox="0 0 360 520" role="img" aria-labelledby="title desc">
+  <title id="title">A porta entre as árvores</title><desc id="desc">Lia encontra uma porta azul em uma floresta verde sob um céu claro.</desc>
+  <rect width="360" height="520" fill="#d9ed92"/>
+  <circle cx="281" cy="78" r="39" fill="#f7faf4"/>
+  <path d="M23 115h84c28 0 28-25 7-29-3-32-49-39-60-8-34-5-48 37-31 37" fill="#f7faf4"/>
+  <path d="M-50 282Q100 173 408 301V540H-50Z" fill="#99d98c"/>
+  <g stroke="#184e77" stroke-width="7" stroke-linejoin="round">
+    <path d="M17 291V140" fill="none"/><path d="M17 119c-94 37-47 131 2 107 55 22 96-72-2-107" fill="#76c893"/>
+    <path d="M331 322V161" fill="none"/><path d="M331 122c-104 39-73 155-2 130 66 23 105-92 2-130" fill="#52b69a"/>
+  </g>
+  <path d="M-20 389Q189 257 392 371V540H-20Z" fill="#76c893"/>
+  <path d="M169 341l-28 179h166L230 341" fill="#b5e48c"/>
+  <ellipse cx="213" cy="346" rx="73" ry="15" fill="#52b69a"/>
+  <g transform="rotate(4 209 261)">
+    <path d="M161 345V216a51 51 0 01102 0v129" fill="#52b69a"/>
+    <path d="M150 338V207a51 51 0 01102 0v131Z" fill="#f7faf4" stroke="#184e77" stroke-width="13"/>
+    <path d="M166 328V212a35 35 0 0170 0v116" fill="#b5e48c" stroke="#dce7e8" stroke-width="3"/>
+    <circle cx="222" cy="267" r="7" fill="#184e77"/>
+    <path d="M195 196v21m-11-10h22" stroke="#f7faf4" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g stroke="#184e77" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M92 426l-6 43m31-43 12 42" fill="none"/>
+    <path d="M76 425v-38c0-33 53-33 53 0v38Z" fill="#1a759f"/>
+    <path d="M76 392l-14 20m65-21 16-18" fill="none"/>
+    <rect x="70" y="328" width="65" height="53" rx="26" fill="#f7faf4"/>
+    <path d="M73 346q5-38 51-18" fill="#184e77"/>
+    <path d="M92 350v3m23-3v3m-18 13q6 5 12 0" fill="none" stroke-width="5"/>
+  </g>
+  <g fill="#34a0a4"><ellipse cx="36" cy="471" rx="13" ry="5"/><ellipse cx="305" cy="430" rx="15" ry="5"/></g>
+  <g stroke="#184e77" stroke-width="3" stroke-linecap="round"><path d="M288 293v17m-8-9h16m-154-168v12m-6-6h12"/></g>
+</svg>

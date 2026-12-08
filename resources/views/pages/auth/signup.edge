@@ -1,0 +1,63 @@
+@layouts.storiesAuth()
+  <h1 class="auth__title">Sua próxima aventura começa aqui.</h1>
+  <p class="auth__sub">Crie sua conta no Entrelinhas.</p>
+  @form({
+    route: 'new_account.store',
+    method: 'POST',
+    class: 'auth__form',
+    'x-data': '{ submitting: false }',
+    'x-on:submit': 'submitting = true',
+  })
+    @field.root({ name: 'fullName' })
+      @!field.label({ text: 'Nome completo' })
+      @!input.control({ autocomplete: 'name', placeholder: 'Como você se chama?' })
+      @!field.error()
+    @end
+    @field.root({ name: 'email' })
+      @!field.label({ text: 'Email' })
+      @!input.control({
+        type: 'email',
+        autocomplete: 'email',
+        placeholder: 'voce@exemplo.com',
+      })
+      @!field.error()
+    @end
+    @field.root({ name: 'password' })
+      @!field.label({ text: 'Senha' })
+      @!input.control({
+        type: 'password',
+        autocomplete: 'new-password',
+        placeholder: '••••••••',
+      })
+      @!field.error()
+    @end
+    @field.root({ name: 'passwordConfirmation' })
+      @!field.label({ text: 'Confirmar senha' })
+      @!input.control({
+        type: 'password',
+        autocomplete: 'new-password',
+        placeholder: '••••••••',
+      })
+      @!field.error()
+    @end
+    @!button({
+      text: 'Criar conta',
+      type: 'submit',
+      block: true,
+      style: 'margin-top: 4px;',
+      'x-bind:disabled': 'submitting',
+      'x-text': "submitting ? 'Criando sua conta…' : 'Criar conta'",
+    })
+  @end
+
+  <p class="auth__foot">
+    
+    
+    Já tem uma conta?
+
+
+    @link({ route: 'session.create', class: 'il' })
+      Entrar
+    @end
+  </p>
+@end

@@ -1,0 +1,16 @@
+@if(records.hasPages)
+  <nav class="bo-pagination" aria-label="Paginação">
+    @if(records.getPreviousPageUrl())
+      <a class="bo-page-link" href="{{ records.getPreviousPageUrl() }}" rel="prev">Anterior</a>
+    @else
+      <span class="bo-page-link" aria-disabled="true">Anterior</span>
+    @end
+
+    <span>Página {{ records.currentPage }} de {{ records.lastPage }}</span>
+    @if(records.getNextPageUrl())
+      <a class="bo-page-link" href="{{ records.getNextPageUrl() }}" rel="next">Próxima</a>
+    @else
+      <span class="bo-page-link" aria-disabled="true">Próxima</span>
+    @end
+  </nav>
+@end

@@ -1,0 +1,71 @@
+@layouts.site({ title: 'Vídeos · BO', section: 'backoffice' })
+  <section class="bo-section" aria-labelledby="bo-title">
+    <header class="bo-heading">
+      <div>
+        <p class="story-eyebrow">Área administrativa</p>
+        <h1 id="bo-title">Vídeos</h1>
+        <p class="bo-description">Envios da comunidade, do mais recente para o mais antigo.</p>
+      </div>
+      <span class="bo-total">{{ videos.total }} {{ videos.total === 1 ? 'vídeo' : 'vídeos' }}</span>
+    </header>
+    @!backofficeNav({ active: 'videos' })
+    <div class="bo-table-frame">
+      <div class="bo-table-scroll" role="region" aria-label="Lista de vídeos" tabindex="0">
+        <table class="bo-table bo-videos-table">
+          <caption>Vídeos enviados pela comunidade</caption>
+          <thead>
+            <tr>
+              <th scope="col">Vídeo</th>
+              <th scope="col">Autor</th>
+              <th scope="col">Gênero</th>
+              <th scope="col">Tamanho</th>
+              <th scope="col">Envio</th>
+              <th scope="col">Ação</th>
+            </tr>
+          </thead>
+          <tbody>
+            @each(video in videos)
+              <tr>
+                <th scope="row">
+                  <span class="bo-row-title">{{ video.title }}</span><span class="bo-row-id">
+                    #{{ video.id }}
+                  </span>
+                </th>
+                <td>{{ video.author?.fullName || 'Autor da comunidade' }}</td>
+                <td><span class="bo-badge">{{ video.genre }}</span></td>
+                <td class="bo-date">{{ video.sizeLabel }}</td>
+                <td class="bo-date">
+                  <time datetime="{{ video.createdAt.toISO() }}">
+                    {{
+                      video.createdAt
+                        .setZone('America/Sao_Paulo')
+                        .toFormat('dd/MM/yyyy')
+                    }}
+                  </time>
+                </td>
+                <td>
+                  <a
+                    class="bo-watch-link"
+                    href="/videos/assistir/{{ video.id }}"
+                    aria-label="Assistir {{ video.title }}"
+                  >
+                    Assistir 
+
+                    @svg('lucide:arrow-up-right', { width: 16, height: 16 })
+                  </a>
+                </td>
+              </tr>
+            @else
+              <tr>
+                <td colspan="6" class="bo-empty">
+                  Nenhum vídeo enviado ainda. Os próximos envios aparecerão aqui.
+                </td>
+              </tr>
+            @end
+          </tbody>
+        </table>
+      </div>
+    </div>
+    @!backofficePagination({ records: videos })
+  </section>
+@end

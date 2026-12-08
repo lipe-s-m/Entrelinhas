@@ -1,0 +1,56 @@
+@layouts.site({ title: story.title })
+  <a class="back-link" href="/videos">
+    @svg('lucide:arrow-left', { width: 17, height: 17 })
+    
+ Voltar às histórias
+  </a>
+  <section class="story-detail">
+    <div class="detail-cover">
+      @!storyCover({ story })
+    </div>
+    <div>
+      <span class="genre-label">
+        @svg('lucide:leaf', { width: 15, height: 15 })
+        {{ story.genre }}
+      </span>
+      <h1>{{ story.title }}</h1>
+      <p class="detail-synopsis">{{ story.synopsis }}</p>
+      <div class="story-meta">
+        <span>Por {{ story.author }}</span><span>{{ story.duration }}</span><span>Parte 1</span>
+      </div>
+      <div class="chapter-preview">
+        <span class="story-eyebrow">Prévia do capítulo</span>
+        <p>{{ story.opening }}</p>
+        <span class="availability-note">
+          O vídeo deste capítulo ainda está em preparação. Você já pode explorar as escolhas abaixo.
+        </span>
+      </div>
+      <section class="decision-section" aria-labelledby="decision-title">
+        <h2 id="decision-title">O que Lia deve fazer?</h2>
+        <form class="decision-options" action="/videos/{{ story.slug }}" method="GET">
+          @each(choice in story.choices)
+            <button
+              class="decision-button {{ chosenPath?.id === choice.id ? 'is-chosen' : '' }}"
+              type="submit"
+              name="caminho"
+              value="{{ choice.id }}"
+              aria-pressed="{{ chosenPath?.id === choice.id ? 'true' : 'false' }}"
+            >
+              <span class="decision-icon">
+                @svg('lucide:arrow-up-right', { width: 19, height: 19 })
+              </span>{{ choice.label }}
+            </button>
+          @end
+        </form>
+      </section>
+      @if(chosenPath)
+        <section class="path-result" aria-labelledby="path-title">
+          <span class="story-eyebrow">Você escolheu: {{ chosenPath.label }}</span>
+          <h2 id="path-title">Um novo caminho se abriu.</h2>
+          <p>{{ chosenPath.consequence }}</p>
+          <a class="text-link" href="/videos/{{ story.slug }}">Experimentar outro caminho</a>
+        </section>
+      @end
+    </div>
+  </section>
+@end

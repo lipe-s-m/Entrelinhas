@@ -1,0 +1,170 @@
+@layouts.site({ title: 'Enviar vídeo' })
+  <a class="back-link" href="/videos">
+    @svg('lucide:arrow-left', { width: 17, height: 17 })
+    
+    
+    
+ Voltar ao catálogo
+
+
+  </a>
+  <header class="upload-heading">
+    <p class="story-eyebrow">
+      @svg('lucide:clapperboard', { width: 17, height: 17 })
+      
+      
+      
+ Sua história em vídeo
+
+
+    </p>
+    <h1>Enviar vídeo</h1>
+    <p>
+      Escolha um MP4 e conte um pouco sobre a sua história. Depois do envio, ele ficará disponível no catálogo.
+    </p>
+  </header>
+  @form({
+    route: 'videos.store',
+    method: 'POST',
+    enctype: 'multipart/form-data',
+    class: 'video-upload-form',
+    'data-video-upload': 'true',
+  })
+    <section class="upload-panel" aria-labelledby="details-heading">
+      <h2 id="details-heading">Sobre a história</h2>
+      <p class="upload-section-description">Os campos abaixo são obrigatórios.</p>
+      @field.root({ name: 'title' })
+        @!field.label({ text: 'Título' })
+        @!input.control({
+          placeholder: 'Ex.: A porta entre as árvores',
+          required: true,
+          minlength: 3,
+          maxlength: 120,
+        })
+        @!field.error()
+      @end
+      @field.root({ name: 'genre' })
+        @!field.label({ text: 'Gênero' })
+        @!select.control({ options: genres, required: true })
+        @!field.error()
+      @end
+      @field.root({ name: 'synopsis' })
+        @!field.label({ text: 'Sinopse' })
+        @!textarea.control({
+          placeholder:
+            'Apresente o personagem e o início da aventura, sem revelar o final.',
+          rows: 5,
+          required: true,
+          minlength: 10,
+          maxlength: 2000,
+        })
+        @!field.error()
+      @end
+    </section>
+
+    <section class="upload-panel" aria-labelledby="file-heading">
+      <span class="upload-file-symbol">
+        @svg('lucide:upload', { width: 24, height: 24 })
+      </span>
+      <h2 id="file-heading">Arquivo de vídeo</h2>
+      <p class="upload-section-description">
+        MP4 de até 80 MB. Para histórias curtas, recomendamos 20–30 segundos no formato vertical.
+      </p>
+      @field.root({ name: 'video' })
+        @!field.label({ text: 'Selecione o MP4' })
+        @!input.control({
+          type: 'file',
+          accept: '.mp4,video/mp4',
+          required: true,
+          'data-video-file': 'true',
+        })
+        @!field.error()
+      @end
+
+      <p class="upload-file-status" data-file-status aria-live="polite">
+        Nenhum vídeo selecionado.
+      </p>
+      <div class="upload-preview" data-upload-preview hidden>
+        <h3>Prévia do arquivo selecionado</h3>
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          data-video-preview
+          aria-label="Prévia do vídeo selecionado"
+        ></video>
+      </div>
+      <p class="upload-help">
+        Se aparecer algum erro no formulário, seus textos serão mantidos. Por segurança do navegador, será necessário selecionar o arquivo novamente.
+      </p>
+    </section>
+
+    <section class="upload-panel upload-choices-panel" aria-labelledby="choices-heading">
+      <h2 id="choices-heading">Escolhas da história</h2>
+      <p class="upload-section-description">
+        Opcional. Dê dois caminhos para quem assistir. Preencha o texto de cada botão e o que acontece depois de escolhê-lo. Para enviar sem escolhas, deixe os quatro campos vazios.
+      </p>
+      <div class="upload-choices-grid">
+        <fieldset class="upload-choice-fields">
+          <legend>Escolha 1</legend>
+          @field.root({ name: 'choiceOneLabel' })
+            @!field.label({ text: 'Texto da escolha 1' })
+            @!input.control({
+              placeholder: 'Ex.: Seguir pela floresta',
+              minlength: 2,
+              maxlength: 120,
+              'data-choice-text': 'true',
+            })
+            @!field.error()
+          @end
+          @field.root({ name: 'choiceOneResult' })
+            @!field.label({ text: 'Resultado da escolha 1' })
+            @!textarea.control({
+              placeholder: 'O que acontece ao seguir por esse caminho?',
+              rows: 4,
+              minlength: 2,
+              maxlength: 2000,
+              'data-choice-text': 'true',
+            })
+            @!field.error()
+          @end
+        </fieldset>
+        <fieldset class="upload-choice-fields">
+          <legend>Escolha 2</legend>
+          @field.root({ name: 'choiceTwoLabel' })
+            @!field.label({ text: 'Texto da escolha 2' })
+            @!input.control({
+              placeholder: 'Ex.: Voltar para a estrada',
+              minlength: 2,
+              maxlength: 120,
+              'data-choice-text': 'true',
+            })
+            @!field.error()
+          @end
+          @field.root({ name: 'choiceTwoResult' })
+            @!field.label({ text: 'Resultado da escolha 2' })
+            @!textarea.control({
+              placeholder: 'O que acontece ao escolher a outra opção?',
+              rows: 4,
+              minlength: 2,
+              maxlength: 2000,
+              'data-choice-text': 'true',
+            })
+            @!field.error()
+          @end
+        </fieldset>
+      </div>
+    </section>
+
+    <div class="upload-actions">
+      <a class="text-link" href="/videos">Cancelar</a><button
+        class="story-button"
+        type="submit"
+        data-upload-submit
+      >
+        @svg('lucide:upload', { width: 18, height: 18 })
+        <span>Enviar vídeo</span>
+      </button>
+    </div>
+  @end
+@end

@@ -1,0 +1,93 @@
+@layouts.site({ title: video.title })
+  <a class="back-link" href="/videos">
+    @svg('lucide:arrow-left', { width: 17, height: 17 })
+    
+    
+ Voltar ao catálogo
+
+  </a>
+  <article class="upload-receipt public-video-detail" aria-labelledby="video-title">
+    <div class="uploaded-player">
+      <video
+        controls
+        playsinline
+        preload="metadata"
+        src="/videos/assistir/{{ video.id }}/arquivo"
+        aria-label="Assistir: {{ video.title }}"
+      >
+        Seu navegador não suporta este player.
+        <a href="/videos/assistir/{{ video.id }}/arquivo">Abrir o MP4</a>.
+      </video>
+    </div>
+    <div class="uploaded-info">
+      <span class="genre-label">{{ video.genre }}</span>
+      <h1 id="video-title">{{ video.title }}</h1>
+      <div class="story-meta">
+        <span>
+          @svg('lucide:user-round', { width: 16, height: 16 })
+          
+          
+ Por
+
+          {{ video.author?.fullName || 'Autor da comunidade' }}
+        </span>
+        <span>
+          @svg('lucide:calendar-days', { width: 16, height: 16 })
+          {{
+            video.createdAt
+              .setZone('America/Sao_Paulo')
+              .toFormat('dd/MM/yyyy')
+          }}
+        </span>
+      </div>
+      <section class="video-about" aria-labelledby="synopsis-title">
+        <h2 id="synopsis-title">Sobre esta história</h2>
+        <p class="uploaded-synopsis">{{ video.synopsis }}</p>
+      </section>
+      @if(video.choices.length)
+        <section class="decision-section" aria-labelledby="decision-title">
+          <h2 id="decision-title">Qual caminho você escolhe?</h2>
+          <p class="upload-section-description">
+            Depois de assistir, escolha uma opção para descobrir o que acontece.
+          </p>
+          <form
+            class="decision-options"
+            action="/videos/assistir/{{ video.id }}#resultado-escolha"
+            method="GET"
+          >
+            @each(choice in video.choices)
+              <button
+                class="decision-button {{ chosenPath?.id === choice.id ? 'is-chosen' : '' }}"
+                type="submit"
+                name="caminho"
+                value="{{ choice.id }}"
+                aria-pressed="{{ chosenPath?.id === choice.id ? 'true' : 'false' }}"
+              >
+                <span class="decision-icon">
+                  @svg('lucide:arrow-up-right', { width: 19, height: 19 })
+                </span>
+                {{ choice.label }}
+              </button>
+            @end
+          </form>
+        </section>
+        @if(chosenPath)
+          <section
+            id="resultado-escolha"
+            class="path-result video-choice-result"
+            aria-labelledby="path-title"
+          >
+            <span class="story-eyebrow">Você escolheu: {{ chosenPath.label }}</span>
+            <h2 id="path-title">Seu caminho continua…</h2>
+            <p>{{ chosenPath.consequence }}</p>
+            <a class="text-link" href="/videos/assistir/{{ video.id }}#decision-title">
+              Experimentar outro caminho
+            </a>
+          </section>
+        @end
+      @end
+
+      <a class="text-link" href="/videos">Descobrir outras histórias</a>
+    </div>
+  </article>
+@end

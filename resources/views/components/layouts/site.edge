@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#184e77" />
+    <meta name="description" content="Histórias curtas em que você escolhe o próximo caminho." />
+    <title>{{ title || 'Explore histórias' }} · Entrelinhas</title>
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+  </head>
+  <body class="story-app">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="story-brand" href="/" aria-label="Entrelinhas — início">
+          <span class="brand-symbol">
+            @svg('lucide:git-fork', { width: 25, height: 25 })
+          </span>
+          entrelinhas
+        </a>
+        <nav class="site-navigation" aria-label="Navegação principal">
+          <a class="{{ section === 'backoffice' ? '' : 'nav-active' }}" href="/videos">Explorar</a>
+          <a href="/videos/enviar">Enviar vídeo</a>
+          <a href="/#como-funciona">Como funciona</a>
+          @if(auth?.user?.isAdmin)
+            <a class="{{ section === 'backoffice' ? 'nav-active' : '' }}" href="/bo/videos">BO</a>
+          @end
+        </nav>
+        <div class="header-actions">
+          @if(auth?.user)
+            <a class="story-button story-button-small" href="/dashboard">Minha conta</a>
+          @else
+            <a class="sign-in-link" href="/login">Entrar</a>
+            <a class="story-button story-button-small" href="/signup">
+              @svg('lucide:plus', { width: 18, height: 18 })
+              
+
+
+
+
+
+
+
+
+
+
+
+ Criar conta
+
+
+
+
+
+
+
+
+
+
+
+
+            </a>
+          @end
+        </div>
+      </div>
+    </header>
+    <main id="conteudo" class="site-main">{{{ await $slots.main() }}}</main>
+    <footer class="site-footer">
+      <a class="footer-name" href="/">Por: Bruno Lima e Felipe Serejo</a>
+      <a class="footer-name" href="/">UFRRJ 2026</a>
+    </footer>
+  </body>
+</html>

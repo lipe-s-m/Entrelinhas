@@ -1,0 +1,278 @@
+CONTEXTO COMPLETO DO PROJETO ENTRELINHAS
+Atualizado em 07/12/2026
+
+Este arquivo registra a ideia, as decisões, a especificação acadêmica, a implementação existente e os próximos passos do projeto. Ele serve como memória para continuar o desenvolvimento e como material de consulta para entender a aplicação e o AdonisJS.
+
+======================================================================
+1. RESUMO DO PROJETO
+======================================================================
+
+Entrelinhas é uma aplicação web para descobrir, assistir e publicar vídeos de histórias curtas. O conceito que motivou o projeto é o de histórias interativas: quem cria uma história prepara cenas e opções; quem assiste escolhe individualmente por qual caminho seguir.
+
+A ideia de produto prevê histórias com até três partes, escolhas ao fim de cada trecho e a possibilidade de caminhos voltarem a se encontrar. A pessoa criadora poderia informar gênero, nome, sinopse, conteúdo da primeira parte e duas escolhas. A geração de vídeo por inteligência artificial foi considerada como uma possibilidade futura; também se considerou permitir que a pessoa envie um vídeo próprio.
+
+O projeto começou como uma ideia de agente interativo para gerar vídeos curtos. Depois foi ajustado para atender ao trabalho da disciplina: o tema obrigatório é e-commerce. A interpretação adotada é um catálogo/comunidade de vídeos, com envio e consulta de conteúdo, funcionando como uma loja de histórias audiovisuais. É importante apresentar o produto dentro desse enquadramento acadêmico.
+
+======================================================================
+2. OBJETIVO ACADÊMICO E ENTREGAS
+======================================================================
+
+A atividade pede o desenvolvimento individual ou em dupla de uma aplicação web, com entregas parciais e demonstração de código ao professor. O projeto deve usar AdonisJS e renderização no servidor (SSR), além de manter um repositório GitHub e criar uma tag para cada entrega.
+
+ENTREGA PARCIAL — funcionalidades pedidas:
+- Cadastro
+- Listar usuários no BO (back office/área administrativa)
+- Listar vídeos no BO
+- Buscar vídeos
+- Detalhar vídeos
+- Enviar vídeo
+
+ENTREGA FINAL — funcionalidades adicionais pedidas:
+- Remover vídeo
+- Meu perfil
+- Editar perfil
+- Login
+- Duas funcionalidades extras
+
+Requisitos obrigatórios da entrega final:
+- Estilização
+- JavaScript no cliente
+- Componentização e organização de layout
+- Autenticação e autorização
+- Validação dos dados
+- ORM
+
+Exemplos de extras aceitos pela especificação incluem i18n, testes, factories e seeds, paginação, novas telas/casos de uso, middleware, versão mobile e envio de e-mail.
+
+O usuário informou que a primeira entrega tem prazo em 11/11 (ano não registrado na conversa). A data atual deste documento é 07/12/2026; confirme o cronograma acadêmico antes de usar aquele prazo como data futura.
+
+======================================================================
+3. DECISÕES DE PRODUTO E ESCOPO
+======================================================================
+
+- Público-alvo: jovens.
+- Idioma inicial: português.
+- Vídeos: curtos, com duração máxima pretendida de 20 a 30 segundos.
+- Formato visual pretendido: vertical.
+- Narração: uma voz fixa no começo, para manter o escopo simples.
+- História interativa: decisões individuais de cada pessoa que assiste.
+- Estrutura planejada: até três partes/camadas; ramificações podem se reencontrar.
+- Conteúdo inicial: pode haver um único vídeo e duas opções textuais.
+- Origem do vídeo: vídeo enviado pela pessoa usuária é o fluxo implementado; geração por IA é uma ideia futura.
+- Modelos/templates de cenários e personagens, animações em Three.js e geração completa de vídeo por IA foram discutidos como possibilidades futuras, não como recursos já construídos.
+- A intenção inicial era gerar com uma assinatura ChatGPT Plus, sem integrar uma API. A aplicação atual não automatiza a geração com ChatGPT nem controla uma assinatura. O uso manual do ChatGPT para preparar conteúdo pode ser parte do processo da pessoa criadora, mas não é uma funcionalidade do sistema.
+
+Cada pessoa consumidora deve percorrer seu próprio caminho. No estado atual, as escolhas são exibidas como conteúdo do vídeo e o caminho pode ser selecionado por parâmetro da URL; ainda não existe salvamento de progresso por conta, grafo de capítulos ligado entre si ou reconvergência implementada.
+
+======================================================================
+4. IDENTIDADE VISUAL
+======================================================================
+
+O usuário aprovou uma estética amigável inspirada no visual “Playground”, com referências de acessibilidade e leveza como Duolingo e AprendaNave. Preferências registradas:
+- aparência acolhedora e fácil de entender;
+- cantos arredondados;
+- sombras suaves;
+- uso de branco e off-white como superfícies claras;
+- verde e azul da paleta compartilhada pelo usuário.
+
+Paleta de referência aprovada:
+  #D9ED92  verde-limão claro
+  #B5E48C  verde claro
+  #99D98C  verde suave
+  #76C893  verde médio
+  #52B69A  verde-água
+  #34A0A4  teal
+  #168AAD  azul-teal
+  #1A759F  azul médio
+  #1E6091  azul profundo
+  #184E77  azul escuro
+
+Também foi mencionada a fonte Nunito e uma linguagem visual consistente entre catálogo, formulários e área administrativa. O objetivo é manter a interface divertida sem prejudicar legibilidade e navegação.
+
+======================================================================
+5. TECNOLOGIAS E ESTRUTURA
+======================================================================
+
+Tecnologias registradas no projeto:
+- AdonisJS 7 para servidor, rotas e ciclo de requisição;
+- Edge para templates renderizados no servidor;
+- Lucid ORM para conversar com o banco por modelos;
+- SQLite para desenvolvimento local;
+- VineJS para validação;
+- autenticação e sessões do Adonis;
+- Vite para assets e desenvolvimento;
+- Alpine.js para pequenas interações no navegador;
+- TypeScript.
+
+O usuário já conhece frameworks front-end e back-end, mas está aprendendo o modelo SSR e os templates Edge. Ao explicar alterações, vale acompanhar o código com o fluxo: rota recebe a requisição -> middleware verifica condições -> controller executa a ação -> validator valida dados -> model/ORM acessa os dados -> controller escolhe uma view Edge -> servidor devolve HTML ao navegador.
+
+Estrutura típica do código Adonis usada aqui:
+- app/controllers: ações chamadas pelas rotas;
+- app/models: modelos Lucid que representam tabelas;
+- app/validators: regras de validação dos formulários;
+- app/middleware: proteções e regras executadas antes das rotas;
+- app/services: lógica reutilizável que não deve ficar espalhada nos controllers;
+- resources/views: páginas e componentes Edge;
+- start/routes.ts: URLs e ligação das rotas aos controllers;
+- database/migrations: histórico versionado da estrutura do banco;
+- database/schema.ts: esquema gerado/atualizado pelo Lucid;
+- commands: comandos CLI próprios do projeto;
+- tests: testes funcionais;
+- public: arquivos públicos e assets;
+- storage: arquivos enviados, guardados localmente.
+
+O SSR significa que o servidor monta o HTML usando dados do banco e devolve a página pronta. JavaScript no cliente continua útil para interações como pré-visualização do vídeo, progresso do upload e estados visuais, mas não substitui o fluxo principal do servidor.
+
+======================================================================
+6. O QUE JÁ FOI IMPLEMENTADO
+======================================================================
+
+FUNCIONALIDADES DA ENTREGA PARCIAL
+
+Cadastro e login:
+- O fluxo inicial de autenticação do Adonis foi integrado ao projeto.
+- As senhas são armazenadas com hash, e a sessão mantém a pessoa autenticada.
+- Existem páginas de cadastro e login.
+- A proteção de rotas privadas depende da autenticação.
+
+Catálogo, busca e detalhe:
+- Existe um catálogo público de vídeos.
+- É possível pesquisar conteúdo por campos textuais, incluindo título, gênero e sinopse, com busca que desconsidera diferenças de acentuação.
+- Cada vídeo pode ser aberto em uma página de detalhe/player.
+- Há um conteúdo de demonstração chamado “A porta entre as árvores”, fornecido pelo serviço de catálogo, além dos vídeos enviados e armazenados no banco. O item demonstrativo não equivale a um vídeo real gerado pela aplicação.
+
+Envio de vídeo:
+- Pessoas autenticadas podem enviar vídeos e preencher metadados.
+- O envio local aceita MP4 e aplica limite de tamanho de 80 MB.
+- O arquivo recebe nome interno baseado em UUID e é guardado em storage/videos; os metadados são gravados no banco.
+- A aplicação remove o arquivo em caso de falha ao persistir o registro, para evitar arquivo órfão naquele fluxo.
+- Há pré-visualização/progresso com JavaScript no navegador.
+- O player é servido por uma rota que suporta requisições HTTP Range, permitindo reprodução e busca dentro do arquivo.
+- Os arquivos enviados são acessíveis publicamente pelo fluxo atual; a autorização controla o envio e as páginas administrativas, não o sigilo de cada mídia.
+
+Escolhas textuais:
+- O formulário aceita duas escolhas opcionais.
+- Para cadastrar escolhas, os campos da escolha precisam ser preenchidos em conjunto: rótulo e resultado; também é possível deixar as duas opções vazias.
+- Os rótulos têm limite de 120 caracteres e os resultados, 2.000 caracteres.
+- No player, a pessoa pode abrir o caminho 1 ou o caminho 2, identificados pelo parâmetro `caminho` na URL.
+- Esse estado de escolha não é salvo no perfil nem associado a uma progressão da história.
+- Registros anteriores a essa funcionalidade podem continuar sem escolhas.
+
+Área administrativa (BO):
+- Existe permissão administrativa associada ao usuário por um campo `is_admin`.
+- Uma migration cria o campo com padrão falso para contas existentes e futuras.
+- Há middleware para restringir as rotas do BO.
+- O BO lista usuários e vídeos, com paginação de dez itens por página e ordenação do mais recente para o mais antigo.
+- Usuários comuns não devem conseguir acessar as páginas administrativas.
+- O fluxo de administração foi configurado para a conta indicada pelo usuário durante a conversa. Não registrar e-mail ou senha de acesso neste arquivo.
+
+Recuperação de acesso administrativo:
+- Foi criado um comando `commands/reset_password.ts` para ajudar a redefinir a senha local de uma conta.
+- A senha temporária é exibida no terminal e não deve ser copiada para documentação, GitHub ou mensagens públicas.
+- O fluxo foi usado para redefinir e verificar o acesso local. Este documento intencionalmente não contém credenciais.
+
+======================================================================
+7. BANCO DE DADOS E ARQUIVOS LOCAIS
+======================================================================
+
+- Banco local: SQLite, em `tmp/db.sqlite3`.
+- Uploads locais: `storage/videos`.
+- Banco e uploads usados por testes: `tmp/test.sqlite3` e `tmp/test-uploads/videos`.
+- Há migrations para os vídeos, para a permissão administrativa e para os campos das duas escolhas/ramificações.
+- `database/schema.ts` reflete o esquema conhecido pelo Lucid.
+- O arquivo `.env` contém configurações locais e deve permanecer fora do Git. Nunca documente valores secretos vindos dele.
+- O ambiente atual é local. Não há registro de deploy configurado ou realizado.
+
+O SQLite e o armazenamento em disco são convenientes para desenvolvimento e demonstração local. Uma implantação real requer escolher banco e armazenamento persistente adequados ao host; o disco efêmero de alguns serviços pode apagar uploads após reinício ou redeploy.
+
+======================================================================
+8. TESTES E VERIFICAÇÕES JÁ REGISTRADOS
+======================================================================
+
+Na etapa anterior, foram registrados 20 testes funcionais passando: 8 do BO, 4 do catálogo e 8 do envio de vídeo. Também foi registrado um build bem-sucedido antes da inclusão do comando de redefinição de senha. Depois da inclusão, a verificação de tipos (`typecheck`) foi concluída com sucesso.
+
+Esses resultados refletem o momento das execuções anteriores. Eles não substituem uma nova execução depois de alterações futuras. Este documento não afirma que os testes foram executados novamente em 07/12/2026.
+
+======================================================================
+9. COMO RODAR E EXPLORAR O PROJETO
+======================================================================
+
+Há um script auxiliar chamado `iniciar.ps1` na raiz do projeto, que reúne tarefas comuns. A partir da pasta `entrelinhas`, no PowerShell, use:
+
+  .\iniciar.ps1
+
+O script também aceita tarefas identificadas na implementação, incluindo:
+
+  .\iniciar.ps1 -Tarefa dev
+  .\iniciar.ps1 -Tarefa build
+  .\iniciar.ps1 -Tarefa typecheck
+  .\iniciar.ps1 -Tarefa test
+  .\iniciar.ps1 -Tarefa admin -Email "email-da-conta"
+
+O parâmetro admin pode também ter uma opção de revogação (`-Revogar`). Consulte `iniciar.ps1` antes de usar comandos administrativos. Não compartilhe a senha temporária exibida pelo comando de redefinição.
+
+Para aprender o fluxo, escolha uma funcionalidade simples e siga a mesma trilha pelo projeto:
+1. encontre a URL em `start/routes.ts`;
+2. localize o método do controller associado;
+3. observe o validator chamado pelo controller;
+4. veja se o controller usa um model Lucid ou service;
+5. localize a view Edge que recebe os dados;
+6. confira a migration para entender de onde vêm as colunas;
+7. acompanhe como o formulário envia os dados e como a resposta HTML volta ao navegador.
+
+Um bom primeiro exercício didático é seguir o envio de um vídeo do formulário até o registro salvo e a página de detalhe. Isso mostra rotas, validação, upload, ORM, view SSR e JavaScript do cliente em um fluxo real.
+
+======================================================================
+10. DOCUMENTAÇÃO JÁ EXISTENTE
+======================================================================
+
+Na pasta `docs` há guias produzidos para acompanhar as etapas e explicar o projeto. Os nomes registrados são:
+- `PRIMEIROS-PASSOS.md`
+- `ETAPA-1-ENVIO.md`
+- `ETAPA-2-CATALOGO.md`
+- `ETAPA-3-BO.md`
+- `ETAPA-4-ESCOLHAS.md`
+- `GUIA-DO-PROJETO-E-ADONIS.md`
+- `ROTEIRO-VIDEO-ENTREGA-PARCIAL.md`
+
+O README também direciona à documentação. Este arquivo `.txt` é um panorama consolidado; os guias por etapa podem conter mais detalhes operacionais.
+
+======================================================================
+11. O QUE AINDA FALTA OU DEVE SER CONFIRMADO
+======================================================================
+
+Antes de declarar a entrega acadêmica concluída, confira no código e com o professor:
+- se Cadastro, BO de usuários, BO de vídeos, busca, detalhe e envio continuam acessíveis e demonstráveis;
+- se o repositório GitHub está associado, se o trabalho atual está commitado e se foi criada a tag exigida para cada entrega. O histórico disponível não confirma remoto/commit/tag;
+- se o vídeo de demonstração da entrega parcial foi gravado e enviado. A conversa registra que ele ainda precisava ser gravado; não há confirmação de entrega;
+- quais páginas e casos de uso a entrega final ainda exige: remover vídeo, perfil, editar perfil, login e duas extras;
+- se testes, autorização e validação cobrem os fluxos finais;
+- se a especificação requer que o tema de e-commerce seja explicitado na apresentação como catálogo/loja de vídeos;
+- prazo real e ano da entrega, pois “11/11” foi mencionado sem ano e a data registrada aqui é posterior.
+
+FUNCIONALIDADES DE PRODUTO AINDA FUTURAS, NÃO IMPLEMENTADAS:
+- geração automática de roteiro ou vídeo dentro do site;
+- integração com modelos de IA ou com a assinatura ChatGPT Plus;
+- editor visual de personagens/cenários;
+- Three.js ou animação 3D;
+- capítulos conectados como grafo de história;
+- salvamento individual e persistente de escolhas/progresso;
+- caminhos que se reencontram;
+- duração/verticalidade garantidas automaticamente para todo upload;
+- publicação em hospedagem externa ou YouTube.
+
+Não apresentar essas ideias como funções concluídas. Na demonstração atual, mostre as escolhas textuais e explique o limite do protótipo.
+
+======================================================================
+12. ORDEM SUGERIDA PARA CONTINUAR
+======================================================================
+
+1. Abrir a aplicação e conferir os fluxos da entrega parcial com contas de usuário comum e administrador.
+2. Identificar as rotas, controllers e views correspondentes para conseguir explicar o código ao professor.
+3. Confirmar o estado do Git e criar commits/tags conforme as regras da disciplina; não assumir que já existe um remoto.
+4. Escolher as duas funcionalidades extras que melhor cabem no tempo. Paginação já existe no BO; escolhas textuais já existem no produto e podem ser candidatas, mas confirmar com o professor se contam como extras e se devem aparecer no catálogo.
+5. Implementar e demonstrar as telas finais que faltarem: remover vídeo, perfil, editar perfil e controles de login/autorização.
+6. Planejar a história interativa mais completa somente depois dos requisitos acadêmicos obrigatórios: associar cada escolha a um capítulo, manter o progresso independente por usuário e permitir convergência quando fizer sentido.
+7. Deixar geração automática de vídeo, templates de cenário/personagem e Three.js para uma etapa futura, a menos que o escopo e o prazo permitam.
+
+FIM DO CONTEXTO

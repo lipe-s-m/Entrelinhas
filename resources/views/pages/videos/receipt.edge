@@ -1,0 +1,67 @@
+@layouts.site({ title: 'Vídeo enviado' })
+  <section class="upload-heading">
+    <p class="story-eyebrow">
+      @svg('lucide:circle-check', { width: 18, height: 18 })
+      
+      
+      
+      
+ Envio concluído
+
+
+
+    </p>
+    <h1>Seu vídeo foi salvo!</h1>
+    <p>Seu vídeo já aparece no catálogo. Confira o arquivo e as informações da sua história.</p>
+  </section>
+  <section class="upload-receipt" aria-labelledby="uploaded-title">
+    <div class="uploaded-player">
+      <video
+        controls
+        playsinline
+        preload="metadata"
+        src="/meus-videos/{{ video.id }}/arquivo"
+        aria-label="Vídeo enviado: {{ video.title }}"
+      ></video>
+    </div>
+    <div class="uploaded-info">
+      <span class="genre-label">{{ video.genre }}</span>
+      <h2 id="uploaded-title">{{ video.title }}</h2>
+      <p class="uploaded-synopsis">{{ video.synopsis }}</p>
+      <dl class="upload-file-details">
+        <div>
+          <dt>Arquivo</dt>
+          <dd>{{ video.originalName }}</dd>
+        </div>
+        <div>
+          <dt>Tamanho</dt>
+          <dd>{{ video.sizeLabel }}</dd>
+        </div>
+        <div>
+          <dt>Salvo em</dt>
+          <dd>
+            {{
+              video.createdAt
+                .setZone('America/Sao_Paulo')
+                .toFormat('dd/MM/yyyy HH:mm')
+            }}
+          </dd>
+        </div>
+      </dl>
+      @if(video.choices.length)
+        <p class="upload-help">
+          As duas escolhas e seus resultados foram salvos. Abra a página do vídeo para experimentar os caminhos.
+        </p>
+      @end
+
+      <div class="upload-receipt-actions">
+        <a class="story-button" href="/videos/assistir/{{ video.id }}">Ver página do vídeo</a><a
+          class="text-link"
+          href="/videos/enviar"
+        >
+          Enviar outro vídeo
+        </a><a class="text-link" href="/videos">Voltar ao catálogo</a>
+      </div>
+    </div>
+  </section>
+@end

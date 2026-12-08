@@ -1,0 +1,62 @@
+<article class="featured-story">
+  @!storyCover({ story })
+  <div class="featured-story-content">
+    <span class="genre-label">
+      @svg('lucide:leaf', { width: 15, height: 15 })
+      {{ story.genre }}
+    </span>
+    <h2><a href="{{ story.url }}">{{ story.title }}</a></h2>
+    <p class="story-synopsis">
+      {{ story.synopsis.length > 190 ? story.synopsis.slice(0, 190) + '…' : story.synopsis }}
+    </p>
+    <div class="story-meta">
+      <span>
+        @svg('lucide:user-round', { width: 16, height: 16 })
+        
+        
+ Por
+
+        {{ story.author }}
+      </span>
+      @if(story.kind === 'demo')
+        <span>
+          @svg('lucide:film', { width: 16, height: 16 })
+          
+          
+ Parte 1
+
+        </span>
+        <span>
+          @svg('lucide:split', { width: 16, height: 16 })
+          {{ story.choicesCount }}
+          
+           escolhas
+
+        </span>
+      @else
+        <span>
+          @svg('lucide:film', { width: 16, height: 16 })
+          
+          
+ Vídeo enviado
+
+        </span>
+        @if(story.choicesCount)
+          <span>
+            @svg('lucide:split', { width: 16, height: 16 })
+            {{ story.choicesCount }}
+             escolhas
+
+          </span>
+        @end
+      @end
+    </div>
+    <a class="story-button" href="{{ story.url }}">
+      @svg('lucide:arrow-right', { width: 19, height: 19 })
+      {{ story.kind === 'video' ? 'Assistir vídeo' : 'Explorar história' }}
+    </a>
+    @if(story.kind === 'demo')
+      <p class="availability-note">História de demonstração · escolhas em texto</p>
+    @end
+  </div>
+</article>
